@@ -17,6 +17,8 @@
 - [x] Global stylesheet imports Tailwind and canonical brand tokens.
 - [x] Shared document layout and temporary noindex policy added.
 - [x] CI quality/build workflow added.
+- [x] Section 01 responsive navbar implemented with bilingual logo support, icon-led navigation, patient-support illustration and accessible right-side menu.
+- [x] Navbar design-token, Astro diagnostics and production build checks passed in GitHub Actions.
 - [x] `package-lock.json` generated and committed by CI.
 - [x] CI passed design-token guard, Astro diagnostics and production build on the lockfile-generation run.
 - [x] CI passed using `npm ci` and the committed lockfile (run 47360285257).
