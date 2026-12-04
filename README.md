@@ -5,9 +5,10 @@
 **Location:** Ranebennur, Haveri district, Karnataka, India  
 **Project stage:** Pre-sales concept / discovery  
 **Design direction:** C — Advanced Medical Excellence  
-**Implementation status:** Not started
+**Implementation status:** Not started  
+**Banner evidence:** Small promotional banner transcription received; identity, clinician and contact details remain unverified pending management confirmation
 
-This repository is the project source of truth. The current goal is to prepare a high-quality, clearly labelled demonstration website for hospital management review. The concept is not an official hospital website and must not be represented as approved, endorsed, or clinically authoritative until the hospital authorizes it.
+This repository is the project source of truth. The banner transcription has been recorded in the hospital fact ledger as an unverified research lead; it is not treated as production-approved information. The current goal is to prepare a high-quality, clearly labelled demonstration website for hospital management review. The concept is not an official hospital website and must not be represented as approved, endorsed, or clinically authoritative until the hospital authorizes it.
 
 ## Non-negotiable accuracy rules
 
