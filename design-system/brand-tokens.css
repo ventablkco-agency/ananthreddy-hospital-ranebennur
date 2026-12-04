@@ -1,0 +1,53 @@
+/* Ananthreddy Hospitals — canonical global brand tokens. No ad-hoc colours or fonts. */
+:root {
+  color-scheme: light;
+  --brand-navy: #003b7a;
+  --brand-cyan: #00afc7;
+  --brand-teal: #007f96;
+  --surface-soft: #f7fafc;
+  --surface-mist: #eaf3f7;
+  --surface-white: #ffffff;
+  --text-primary: #142c42;
+  --text-secondary: #53697a;
+
+  --color-primary: var(--brand-navy);
+  --color-accent: var(--brand-cyan);
+  --color-accent-readable: var(--brand-teal);
+  --color-page: var(--surface-soft);
+  --color-surface: var(--surface-white);
+  --color-surface-muted: var(--surface-mist);
+  --color-text: var(--text-primary);
+  --color-text-muted: var(--text-secondary);
+  --color-border: var(--surface-mist);
+  --color-focus: var(--brand-teal);
+
+  --font-en-display: "Manrope", sans-serif;
+  --font-en-body: "Source Sans 3", sans-serif;
+  --font-kn-display: "Anek Kannada", sans-serif;
+  --font-kn-body: "Noto Sans Kannada", sans-serif;
+  --font-display: var(--font-en-display);
+  --font-body: var(--font-en-body);
+}
+:lang(en) {
+  --font-display: var(--font-en-display);
+  --font-body: var(--font-en-body);
+}
+:lang(kn) {
+  --font-display: var(--font-kn-display);
+  --font-body: var(--font-kn-body);
+}
+html, body {
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+h1, h2, h3, h4, h5, h6, .font-display { font-family: var(--font-display); }
+button, input, select, textarea { font: inherit; }
+.text-primary { color: var(--color-primary); }
+.text-accent { color: var(--color-accent-readable); }
+.text-muted { color: var(--color-text-muted); }
+.bg-page { background-color: var(--color-page); }
+.bg-surface { background-color: var(--color-surface); }
+.bg-surface-muted { background-color: var(--color-surface-muted); }
+.bg-brand { background-color: var(--color-primary); color: var(--surface-white); }
+.border-subtle { border-color: var(--color-border); }
