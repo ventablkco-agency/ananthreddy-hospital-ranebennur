@@ -19,7 +19,7 @@
 
 | Field | Banner transcription | Status | Required action |
 |---|---|---|---|
-| English logo wording | ANANTHREDDY HOSPITALS | CONFLICT / BANNER TRANSCRIPTION | Confirm official public-facing spelling, legal name and whether plural "Hospitals" is correct |
+| Official English display name | Ananthreddy Hospitals | VERIFIED — CLIENT (user confirmation, 4 December 2026) | Use this exact spelling and plural form in English-facing website copy, page titles, metadata, structured data and project documentation. Obtain separate confirmation before treating it as the legal entity name |
 | Kannada wording | ಅನಂತರೆಡ್ಡಿ ಹಾಸ್ಪಿಟಲ್ಸ್ | BANNER TRANSCRIPTION | Have a Kannada-speaking hospital representative approve exact spelling and typography |
 | Previous working name | Ananthreddy Hospital | SUPERSEDED | Replaced by the client-confirmed official English display name: Ananthreddy Hospitals |
 | Establishment claim | "Since 1995" | BANNER TRANSCRIPTION | Confirm founding/establishment year and approved wording |
