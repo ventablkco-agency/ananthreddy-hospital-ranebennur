@@ -17,8 +17,8 @@
 - [x] Global stylesheet imports Tailwind and canonical brand tokens.
 - [x] Shared document layout and temporary noindex policy added.
 - [x] CI quality/build workflow added.
-- [ ] Run npm install and commit the generated package-lock.json.
-- [ ] Run Astro diagnostics and production build in a network-enabled environment.
+- [ ] Run npm install and commit the generated package-lock.json; CI currently uses npm install until this lockfile is committed.
+- [ ] Confirm latest GitHub Actions run passes token guard, Astro diagnostics and production build.
 - [ ] Fix any diagnostics/build errors.
 - [ ] Confirm GitHub Actions workflow succeeds.
 - [ ] Confirm local preview on mobile, tablet and desktop.
