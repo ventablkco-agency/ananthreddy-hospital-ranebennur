@@ -1,7 +1,7 @@
 # Build readiness gate
 
 **Current branch:** `feature/section-01-navbar`  
-**Project status:** Astro foundation scaffolded; navbar draft is the first reviewable component  
+**Project status:** engineering foundation verified; ready to continue navbar implementation  
 **Production domain:** not confirmed  
 **Deployment provider:** not confirmed
 
@@ -19,7 +19,7 @@
 - [x] CI quality/build workflow added.
 - [x] `package-lock.json` generated and committed by CI.
 - [x] CI passed design-token guard, Astro diagnostics and production build on the lockfile-generation run.
-- [ ] Confirm the next CI run passes using `npm ci` and the committed lockfile.
+- [x] CI passed using `npm ci` and the committed lockfile (run 47360285257).
 - [ ] Confirm local preview on mobile, tablet and desktop.
 - [ ] Confirm exact Google Fonts delivery or replace with self-hosted WOFF2 files after validating licences and subsets.
 - [ ] Confirm production hostname and deployment provider before adding sitemap/canonical/deployment configuration.
@@ -38,4 +38,4 @@
 
 ## What "ready to build" means
 
-The engineering foundation must install, type-check, pass the token guard, build successfully and produce a responsive local preview. The automated CI build is green on the lockfile-generation commit. Complete the remaining preview and font-hosting checks before treating the scaffold as fully production-ready. The content and release gates above remain separate from the ability to build the navbar and subsequent sections.
+The engineering foundation must install, type-check, pass the token guard, build successfully and produce a responsive local preview. The automated CI run is green with the committed lockfile, token guard, Astro diagnostics and static build. The repo is ready for section-by-section implementation. Responsive visual QA and local font hosting remain follow-up quality tasks; production and clinical-content release gates remain separate. The content and release gates above remain separate from the ability to build the navbar and subsequent sections.

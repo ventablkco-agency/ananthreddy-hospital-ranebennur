@@ -5,7 +5,7 @@
 **Location:** Ranebennur, Haveri district, Karnataka, India  
 **Project stage:** Pre-sales concept / discovery  
 **Design direction:** C — Advanced Medical Excellence  
-**Implementation status:** Astro foundation scaffolded; navbar draft under review  
+**Implementation status:** Astro foundation and CI verified; navbar is the first section in progress  
 **Production domain:** Not selected  
 **Deployment provider:** Not selected
 
@@ -30,6 +30,12 @@ This repository is the project source of truth. The banner transcription is reco
 - Font pairings: English — Manrope (display) + Source Sans 3 (body/UI); Kannada — Anek Kannada (display) + Noto Sans Kannada (body/UI).
 - Stack: Astro static output + TypeScript + Tailwind CSS v4; minimal vanilla JavaScript only when necessary.
 - The website must use the shared Ventablk standards and reusable assets; do not duplicate the agency operating system here.
+
+## Engineering verification
+
+- Astro static build, strict diagnostics and design-token guard pass in GitHub Actions.
+- Dependencies are locked in `package-lock.json`; CI uses `npm ci`.
+- See [build readiness](docs/BUILD_READINESS.md) for remaining visual QA and production gates.
 
 ## Development
 
