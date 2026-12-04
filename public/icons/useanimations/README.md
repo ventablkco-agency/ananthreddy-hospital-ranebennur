@@ -28,14 +28,14 @@ Curated animated interface icons downloaded from [useAnimations](https://useanim
 
 ## How to use
 
-These are standard Lottie JSON files. The project is Astro/static-first, so do not add the React-only `react-useanimations` dependency just to use these assets. Use a lightweight Lottie player only in the component that needs motion, and load it lazily.
+Each selected icon includes its Lottie JSON animation and a matching static SVG fallback. The SVG files are first-frame static renders extracted from the official useAnimations icon previews; they are not separately hand-redrawn variants. The project is Astro/static-first, so do not add the React-only `react-useanimations` dependency just to use these assets. Use a lightweight Lottie player only in the component that needs motion, and load it lazily.
 
 Example asset paths:
 - `/icons/useanimations/phone.json`
 - `/icons/useanimations/map-pin.json`
 
 For production use:
-- Prefer a static SVG or CSS icon for essential UI that must render without JavaScript.
+- Prefer the matching `.svg` fallback for essential UI that must render without JavaScript; use the `.json` animation only when its interaction adds useful feedback.
 - Use Lottie only for small, meaningful interaction feedback; never animate every service card.
 - Respect `prefers-reduced-motion` and provide a static fallback.
 - Use `aria-hidden="true"` for decorative icons. If an icon conveys meaning by itself, provide an accessible label.
