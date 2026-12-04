@@ -1,6 +1,6 @@
-# DESIGN.md — Ananthreddy Hospital
+# DESIGN.md — Ananthreddy Hospitals
 
-**Status:** Approved creative direction; detailed tokens pending asset and brand verification  
+**Status:** Palette and bilingual font pairing selected by agency owner; hospital management brand sign-off pending  
 **Direction:** C — Advanced Medical Excellence  
 **Project stage:** Pre-sales concept  
 **Client display name:** Ananthreddy Hospitals (English display name confirmed by agency owner)
@@ -9,20 +9,22 @@
 
 Create a digitally confident, clinically credible and human-centred hospital experience. The interface should feel precise and established without becoming cold or intimidating. Prioritise quick access to verified care information, clinicians, contact details and directions.
 
-## 2. Visual system — starting hypothesis
+## 2. Visual system — selected working brand tokens
 
-These are concept tokens, not claims about the hospital’s existing brand. Reconcile them with the supplied banner/logo before final approval.
+The agency owner has selected this palette and font pairing for the website and brand exploration. The colours are visual estimates based on the supplied hospital banner, not sampled from original vector brand files. Retain them consistently in Figma and website design unless the final approved logo artwork requires a documented adjustment.
 
 - Primary brand colour: **Banner Navy `#003B7A`** — use for wordmarks once approved, headings, primary buttons, navigation and high-contrast text.
 - Secondary brand colour: **Banner Cyan `#00AFC7`** — use for small accents, active states, icon highlights and restrained graphic details. Do not use this bright cyan for small text on white; its contrast is insufficient for WCAG AA body text.
 - Accessible cyan alternative: **Deep Teal `#007F96`** — use for links or small accent text on white when a cyan-family colour is needed; verify contrast in final components.
-- Neutral canvas: **Soft White `#F7FAFC`**, with pure white `#FFFFFF` for primary surfaces.
-- Cool surface: **Mist `#EAF3F7`** for subtle section backgrounds.
-- Main text: **Ink `#142C42`**; secondary text: **Slate `#53697A`**.
+- Soft canvas: **Soft White `#F7FAFC`** for the page background.
+- Subtle surface: **Cool Mist `#EAF3F7`** for alternating sections and quiet panels.
+- Primary surface: **Clean White `#FFFFFF`** for cards and content surfaces.
+- Main text: **Deep Ink `#142C42`**; secondary text: **Slate `#53697A`**.
 - Avoid using red as a decorative brand accent; reserve high-attention colours for real urgent/status information.
-- Proposed English typeface: **Manrope** for headings and interface/body text. It has a modern, confident, humanist-geometric tone without looking like a generic default.
-- Proposed Kannada typeface: **Noto Sans Kannada** for Kannada headings, body and interface copy. It is selected for script coverage and legibility, not as a visual substitute for the English face.
-- Use only these two font families in the initial system. Do not add a third display font until real Kannada/English lockups and browser rendering are reviewed.
+- English typeface: **Manrope** for English headings, body copy, navigation, buttons, labels and numeric UI.
+- Kannada typeface: **Noto Sans Kannada** for Kannada headings, body copy, navigation, buttons, labels and numeric UI wherever Kannada content appears.
+- **Language parity is mandatory:** English and Kannada have equal importance. Match typographic hierarchy, prominence, contrast, spacing, content completeness and CTA visibility. Do not demote Kannada to a small translation, footnote, secondary toggle or decorative line. Design bilingual layouts deliberately for script-specific line lengths and wrapping.
+- Use only these two font families in the initial system. Both families are available in the current Figma font inventory; verify the production web font files and browser rendering before launch.
 - Layout: generous whitespace, strong alignment, asymmetrical editorial moments balanced with simple patient-friendly information layouts.
 - Iconography: consistent SVG icon set; no emoji.
 - Photography: real facility, clinicians and staff images after client permission. Do not imply stock photos depict the hospital.
@@ -75,7 +77,8 @@ No invented years, patient counts, success rates, doctor counts, accreditation, 
 ## 9. Approval record
 
 - Creative direction C selected by agency owner.
-- Proposed palette: banner-derived Navy `#003B7A` + Cyan `#00AFC7`, with accessible neutrals and Deep Teal alternative documented above. Values are visual estimates from the supplied photograph, not sampled from an original brand file.
-- Proposed type pairing: Manrope (English) + Noto Sans Kannada (Kannada). Verify actual font rendering, weights and licensing before production.
+- Palette selected by agency owner: Banner Navy `#003B7A`, Banner Cyan `#00AFC7`, Deep Teal `#007F96`, Soft White `#F7FAFC`, Cool Mist `#EAF3F7`, Clean White `#FFFFFF`, Deep Ink `#142C42`, Slate `#53697A`.
+- Typography selected by agency owner: Manrope (English) + Noto Sans Kannada (Kannada), with equal language hierarchy.
+- The palette and typography have been added to the Figma brand identity frame. Colour values remain banner-photo estimates until original brand source files are supplied or management confirms them.
 - Approved logo and final image treatment: pending user-created Figma artwork.
 - Hospital management sign-off: pending.
