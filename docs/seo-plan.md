@@ -14,6 +14,18 @@ Build the page map from real patient tasks and confirmed hospital services. Cand
 
 Do not create pages for services the hospital does not provide. Avoid near-duplicate city pages, keyword stuffing and generic mass-generated medical articles.
 
+## 1A. Initial entity and service research leads — not yet publishable
+
+The banner transcription suggests an English brand spelling of "Ananthreddy Hospitals" and Kannada wording "ಅನಂತರೆಡ್ಡಿ ಹಾಸ್ಪಿಟಲ್ಸ್". The previously used project label "Ananthreddy Hospital" may not match the official brand. Resolve the English/Kannada name and singular/plural conflict before selecting the canonical entity name, title tags, logo alt text, URL slugs or Organization/MedicalBusiness markup.
+
+Potential service-intent clusters to validate with management and keyword research:
+- Obstetrics and gynaecology.
+- Fertility / infertility consultation and IVF-related care.
+- Endoscopic and laparoscopic surgery.
+- Radiology / scanning, with the Affiniti Scan Centre relationship unresolved.
+
+These are banner-derived leads, not a confirmed current service list. Do not create service pages or structured data until the hospital confirms current availability, responsible clinicians, location and approved descriptions. Do not include the expired infertility camp or its discounts as current offers.
+
 ## 2. Local entity consistency
 
 Once confirmed, use identical public-facing NAP (name, address, phone) across the website, Google Business Profile and legitimate directories. Confirm the correct map pin, categories, business hours, website URL and ownership. Keep the hospital in control of its Google Business Profile and Search Console access; agency access should be delegated, not owned exclusively by the agency.
