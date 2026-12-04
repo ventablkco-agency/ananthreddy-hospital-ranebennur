@@ -1,9 +1,4 @@
 #!/usr/bin/env node
-/**
- * Enforces the Ananthreddy Hospitals colour and typography allowlists.
- * Raw palette literals are allowed only in design-system/brand-tokens.css.
- * Run: node scripts/check-design-tokens.mjs
- */
 import fs from "node:fs";
 import path from "node:path";
 
@@ -24,8 +19,8 @@ function walk(dir) {
 }
 
 const files = [...new Set(scanRoots.flatMap((dir) => walk(path.join(root, dir))))];
-const rawColorPattern = /#[\\da-fA-F]{3,8}\\b|\\b(?:rgb|rgba|hsl|hsla)\\s*\\(/g;
-const fontFamilyPattern = /font-family\\s*:\\s*([^;}]*)/gi;
+const rawColorPattern = /#[0-9a-fA-F]{3,8}|(?:rgb|rgba|hsl|hsla)[ \t]*\(/g;
+const fontFamilyPattern = /font-family[ \t]*:[ \t]*([^;}]+)/gi;
 
 for (const file of files) {
   const relative = path.relative(root, file).replaceAll(path.sep, "/");
@@ -43,7 +38,7 @@ for (const file of files) {
 }
 if (!fs.existsSync(tokenFile)) errors.push("Missing design-system/brand-tokens.css");
 if (errors.length) {
-  console.error("Design-token check failed:\\n" + errors.map((e) => " - " + e).join("\\n"));
+  console.error("Design-token check failed:\n" + errors.map((e) => " - " + e).join("\n"));
   process.exit(1);
 }
 console.log("Design-token check passed. Scanned " + files.length + " source file(s).");
