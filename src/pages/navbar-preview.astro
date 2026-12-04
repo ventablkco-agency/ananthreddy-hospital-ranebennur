@@ -7,20 +7,48 @@ import SiteNavbar from "../components/SiteNavbar.astro";
   description="Private navigation component preview for Ananthreddy Hospitals."
   noIndex={true}
 >
-  <main>
+  <main class="navbar-review">
     <SiteNavbar language="en" />
-    <section class="mx-auto grid min-h-[60vh] max-w-6xl place-items-center px-6 py-20 text-center">
-      <div>
-        <p class="font-hospital-body text-sm font-semibold uppercase tracking-[0.16em] text-brand-teal">
-          Section 01 · Navigation
-        </p>
-        <h1 class="mt-4 font-hospital-display text-4xl font-extrabold tracking-tight text-brand-navy sm:text-6xl">
-          Navbar preview
-        </h1>
-        <p class="mx-auto mt-5 max-w-xl text-lg text-text-secondary">
-          This page exists only to review the navigation component. The hero and following sections have not been built.
-        </p>
-      </div>
+    <section class="review-caption" aria-label="Component review context">
+      <p>SECTION 01 <span> / </span> NAVIGATION</p>
+      <h1>Navigation system</h1>
+      <span>Desktop and mobile navigation preview · Hero section not included</span>
     </section>
   </main>
+  <style>
+    .navbar-review {
+      min-height: 100vh;
+      padding-top: 1px;
+      background: var(--color-page);
+    }
+    .review-caption {
+      width: min(calc(100% - 48px), 1440px);
+      margin: 76px auto 0;
+      padding: 26px 0;
+      border-top: 1px solid var(--color-border);
+      color: var(--color-text);
+    }
+    .review-caption p {
+      margin: 0;
+      color: var(--color-accent-readable);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .16em;
+    }
+    .review-caption p span { padding: 0 7px; color: var(--color-text-muted); }
+    .review-caption h1 {
+      margin: 12px 0 5px;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.1;
+      letter-spacing: -.04em;
+    }
+    .review-caption > span {
+      color: var(--color-text-muted);
+      font-size: 14px;
+    }
+    @media (max-width: 620px) {
+      .review-caption { width: calc(100% - 32px); margin-top: 54px; }
+    }
+  </style>
 </BaseLayout>
