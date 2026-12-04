@@ -1,6 +1,6 @@
 # DESIGN.md — Ananthreddy Hospitals
 
-**Status:** Palette and bilingual font pairing selected by agency owner; hospital management brand sign-off pending  
+**Status:** English and Kannada logo artwork finalised for website use by agency owner; hospital management sign-off pending  
 **Direction:** C — Advanced Medical Excellence  
 **Project stage:** Pre-sales concept  
 **Client display name:** Ananthreddy Hospitals (English display name confirmed by agency owner)
@@ -84,5 +84,8 @@ No invented years, patient counts, success rates, doctor counts, accreditation, 
 - Canonical CSS tokens are stored in `design-system/brand-tokens.css`; usage and restrictions are documented in `design-system/README.md`.
 - Automated source guard: `node scripts/check-design-tokens.mjs`. Run before commits and add to CI when CI is established.
 - The palette and typography have been added to the Figma brand identity frame. Colour values remain banner-photo estimates until original brand source files are supplied or management confirms them.
-- Approved logo and final image treatment: pending user-created Figma artwork.
+- English and Kannada wordmarks are finalised in Figma and polished for web use: white keyline strokes removed, English wordmark unified in Manrope ExtraBold, original two-colour A mark and cyan/navy fills retained. Production SVG assets are in `public/brand/`.
+- Website logo usage: desktop header 40–44 CSS px high (max width 220px); mobile 34–38px high (max width 190px); footer 56–72px high. Preserve aspect ratio. Use SVG and match the wordmark to the active language. Full-colour marks are for light backgrounds only.
+- Favicon: use `public/brand/favicon.svg`; standalone mark: `public/brand/symbol.svg`.
+- Hospital management sign-off on the visual identity: pending.
 - Hospital management sign-off: pending.
