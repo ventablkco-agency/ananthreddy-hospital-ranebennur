@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Astro / build output
+.astro/
+dist/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local tooling
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Test / coverage output
+coverage/
+playwright-report/
+test-results/

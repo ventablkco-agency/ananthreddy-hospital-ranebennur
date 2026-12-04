@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteNavbar from "../components/SiteNavbar.astro";
+---
+<BaseLayout
+  title="Website preview"
+  description="Private design preview for Ananthreddy Hospitals."
+  noIndex={true}
+>
+  <main>
+    <SiteNavbar language="en" />
+    <section class="mx-auto grid min-h-[60vh] max-w-6xl place-items-center px-6 py-20 text-center">
+      <div>
+        <p class="font-hospital-body text-sm font-semibold uppercase tracking-[0.16em] text-brand-teal">
+          Section 01 · Navigation
+        </p>
+        <h1 class="mt-4 font-hospital-display text-4xl font-extrabold tracking-tight text-brand-navy sm:text-6xl">
+          Navbar preview
+        </h1>
+        <p class="mx-auto mt-5 max-w-xl text-lg text-text-secondary">
+          The website foundation is being prepared. This preview is intentionally limited to the navigation section.
+        </p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
