@@ -11,7 +11,7 @@
 ```bash
 nvm install
 nvm use
-npm install
+npm ci
 npm run dev
 ```
 
@@ -25,7 +25,7 @@ npm run check:astro
 npm run build
 ```
 
-Before the first verified build, run `npm install` to generate and commit `package-lock.json`. Then change CI installation to `npm ci` so dependency resolution is reproducible.
+The committed `package-lock.json` pins the full dependency tree. Use `npm ci` for clean, reproducible installs; do not use `npm install` to change dependencies without reviewing and committing the resulting lockfile.
 
 ## Design-system rules
 

@@ -1,7 +1,7 @@
 # Build readiness gate
 
 **Current branch:** `feature/section-01-navbar`  
-**Project status:** foundation scaffold in progress; navbar draft exists  
+**Project status:** Astro foundation scaffolded; navbar draft is the first reviewable component  
 **Production domain:** not confirmed  
 **Deployment provider:** not confirmed
 
@@ -17,10 +17,9 @@
 - [x] Global stylesheet imports Tailwind and canonical brand tokens.
 - [x] Shared document layout and temporary noindex policy added.
 - [x] CI quality/build workflow added.
-- [ ] Run npm install and commit the generated package-lock.json; CI currently uses npm install until this lockfile is committed.
-- [ ] Confirm latest GitHub Actions run passes token guard, Astro diagnostics and production build.
-- [ ] Fix any diagnostics/build errors.
-- [ ] Confirm GitHub Actions workflow succeeds.
+- [x] `package-lock.json` generated and committed by CI.
+- [x] CI passed design-token guard, Astro diagnostics and production build on the lockfile-generation run.
+- [ ] Confirm the next CI run passes using `npm ci` and the committed lockfile.
 - [ ] Confirm local preview on mobile, tablet and desktop.
 - [ ] Confirm exact Google Fonts delivery or replace with self-hosted WOFF2 files after validating licences and subsets.
 - [ ] Confirm production hostname and deployment provider before adding sitemap/canonical/deployment configuration.
@@ -39,4 +38,4 @@
 
 ## What "ready to build" means
 
-The engineering foundation must install, type-check, pass the token guard, build successfully and produce a responsive local preview. A scaffold committed to GitHub is not proof of a successful build. Do not mark this gate complete until the unchecked engineering checks above have been run.
+The engineering foundation must install, type-check, pass the token guard, build successfully and produce a responsive local preview. The automated CI build is green on the lockfile-generation commit. Complete the remaining preview and font-hosting checks before treating the scaffold as fully production-ready. The content and release gates above remain separate from the ability to build the navbar and subsequent sections.
