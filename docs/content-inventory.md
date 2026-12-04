@@ -10,6 +10,20 @@ Use this checklist with the Ventablk client discovery questionnaire. Request con
 - [ ] Official tagline and approved short description.
 - [ ] Social profile URLs controlled by the hospital.
 
+## Banner-derived information to verify
+
+The supplied banner transcription contains the following leads; none is production-approved until management confirms it:
+- English brand wording appears as "ANANTHREDDY HOSPITALS"; Kannada appears as "ಅನಂತರೆಡ್ಡಿ ಹಾಸ್ಪಿಟಲ್ಸ್". Confirm exact English/Kannada public and legal names.
+- "Since 1995" establishment claim.
+- Fertility/parenthood positioning and the phrases recorded in hospital-facts.md.
+- Dr. M. / M.M. Ananthareddy (initials conflict), Dr. Renuka S. Ananthareddy, and Dr. Shivaraj Ananthareddy; credentials are partly unreadable and must be supplied in full.
+- Affiniti Scan Centre appears in association with Dr. Shivaraj Ananthareddy; confirm whether it is a separate entity, affiliate, partner or hospital department.
+- Banner phone lead: 90 7343 7343.
+- Banner address lead: 4th Cross, Vinayaka Nagar, Ranebennur – 581115.
+- Request original banner, logo source, building image and verified QR destination.
+
+Do not reuse the expired infertility camp promotion, its dates, free consultation or 20% discount. The promotion has ended and is not current website content.
+
 ## Location and communication
 - [ ] Full postal address with landmark and PIN code.
 - [ ] Confirmed Google Maps place URL and pin.
