@@ -1,12 +1,13 @@
 # Hospital facts — evidence ledger
 
-**Project:** Ananthreddy / Ananthareddy Hospitals, Ranebennur  
+**Official English display name:** Ananthreddy Hospitals  
+**Project:** Ananthreddy Hospitals, Ranebennur  
 **Project stage:** Pre-sales concept / discovery  
 **Last updated:** 4 December 2026
 
 ## Evidence labels
 
-- **BANNER TRANSCRIPTION — NOT VERIFIED:** details transcribed from the small, low-resolution promotional banner supplied to the agency. Treat as research leads; confirm with hospital management and original high-resolution artwork.
+- **BANNER TRANSCRIPTION — NOT VERIFIED:** details transcribed from the small, low-resolution promotional banner supplied to the agency. Treat as research leads; confirm with hospital management and original high-resolution artwork. This label does not apply to the English display name, which the user confirmed on 4 December 2026.
 - **VERIFIED — CLIENT:** confirmed in writing by an authorized hospital representative.
 - **VERIFIED — PRIMARY:** confirmed on an official hospital-controlled source and checked for currency.
 - **CONFLICT:** inconsistent spellings/details or unclear relationship; resolve before publication.
@@ -20,7 +21,7 @@
 |---|---|---|---|
 | English logo wording | ANANTHREDDY HOSPITALS | CONFLICT / BANNER TRANSCRIPTION | Confirm official public-facing spelling, legal name and whether plural "Hospitals" is correct |
 | Kannada wording | ಅನಂತರೆಡ್ಡಿ ಹಾಸ್ಪಿಟಲ್ಸ್ | BANNER TRANSCRIPTION | Have a Kannada-speaking hospital representative approve exact spelling and typography |
-| Prior working name | Ananthreddy Hospital | CONFLICT | Do not silently standardise until management confirms the brand name |
+| Previous working name | Ananthreddy Hospital | SUPERSEDED | Replaced by the client-confirmed official English display name: Ananthreddy Hospitals |
 | Establishment claim | "Since 1995" | BANNER TRANSCRIPTION | Confirm founding/establishment year and approved wording |
 | Tagline | ನಗರದ ಹೆಸರಾಂತ | BANNER TRANSCRIPTION | Confirm whether this is an approved tagline; literal sense: renowned in the city |
 | Fertility tagline | ಸಂತಾನ ಪ್ರಾಪ್ತಿಗಾಗಿ ನಿಮ್ಮ ಮೊದಲ ಹೆಜ್ಜೆ | BANNER TRANSCRIPTION | Confirm current service relevance and approve translation |
@@ -82,7 +83,7 @@ Request: original high-resolution banner; logo SVG/PDF/transparent PNG; current 
 ## Publishing rules
 
 1. Banner transcription alone is not sufficient evidence for production publication.
-2. Any unresolved spelling or relationship conflict must remain unpublished or be visibly labelled as awaiting confirmation in the private concept.
+2. Use **Ananthreddy Hospitals** as the canonical English display name. The Kannada spelling, legal entity name and any alternate transliterations remain unverified. Any unresolved clinical, identity or relationship conflict must remain unpublished or be visibly labelled as awaiting confirmation in the private concept.
 3. Clinical information requires review by an appropriately qualified hospital representative.
 4. Patient-identifiable images/stories require documented permission and privacy review.
 5. Keep approver, approval date, evidence source and next review date for each fact.
