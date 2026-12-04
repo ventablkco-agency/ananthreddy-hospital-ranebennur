@@ -1,7 +1,7 @@
 # Ananthreddy Hospital — Website Concept
 
 **Agency:** Ventablk  
-**Client display name:** Ananthreddy Hospital  
+**Client display name:** Ananthreddy Hospitals  
 **Location:** Ranebennur, Haveri district, Karnataka, India  
 **Project stage:** Pre-sales concept / discovery  
 **Design direction:** C — Advanced Medical Excellence  
@@ -23,9 +23,9 @@ This repository is the project source of truth. The banner transcription has bee
 
 ## Approved project decisions
 
-- Display name for the concept: Ananthreddy Hospital (confirm spelling/official legal name with management).
+- Display name for the concept: Ananthreddy Hospitals (English display name confirmed by agency owner; legal entity name remains to be verified).
 - Creative direction: C — Advanced Medical Excellence.
-- Visual brief: premium clinical confidence, restrained navy/white foundation, disciplined typographic hierarchy, authentic photography, clear patient pathways. Final tokens are documented in `DESIGN.md`.
+- Visual brief: premium clinical confidence, banner-derived navy/cyan palette, disciplined typographic hierarchy, authentic photography, clear patient pathways. Proposed colour and font tokens are documented in `DESIGN.md` and await review.
 - Default implementation recommendation: Astro + TypeScript + Tailwind CSS, static-first, subject to confirmed requirements.
 - This repo must use the shared Ventablk standards and reusable components; do not duplicate the agency operating system here.
 
