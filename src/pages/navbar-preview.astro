@@ -1,25 +1,26 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteNavbar from "../components/SiteNavbar.astro";
-import "../../design-system/brand-tokens.css";
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ananthreddy Hospitals — Navbar Preview</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Anek+Kannada:wght@500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  </head>
-  <body>
+<BaseLayout
+  title="Navbar preview"
+  description="Private navigation component preview for Ananthreddy Hospitals."
+  noIndex={true}
+>
+  <main>
     <SiteNavbar language="en" />
-    <main style="min-height: 65vh; display:grid; place-items:center; padding:48px 24px; text-align:center;">
+    <section class="mx-auto grid min-h-[60vh] max-w-6xl place-items-center px-6 py-20 text-center">
       <div>
-        <p style="font-family:var(--font-body); color:var(--color-accent-readable); font-weight:700; letter-spacing:.12em; text-transform:uppercase;">Section 01 · Navigation</p>
-        <h1 style="font-family:var(--font-display); color:var(--color-primary); font-size:clamp(2rem,5vw,4rem); margin:.5rem 0;">Navbar preview</h1>
-        <p style="font-family:var(--font-body); color:var(--color-text-muted); max-width:48ch;">This page exists only to review the navigation component. The hero and following sections have not been built.</p>
+        <p class="font-hospital-body text-sm font-semibold uppercase tracking-[0.16em] text-brand-teal">
+          Section 01 · Navigation
+        </p>
+        <h1 class="mt-4 font-hospital-display text-4xl font-extrabold tracking-tight text-brand-navy sm:text-6xl">
+          Navbar preview
+        </h1>
+        <p class="mx-auto mt-5 max-w-xl text-lg text-text-secondary">
+          This page exists only to review the navigation component. The hero and following sections have not been built.
+        </p>
       </div>
-    </main>
-  </body>
-</html>
+    </section>
+  </main>
+</BaseLayout>

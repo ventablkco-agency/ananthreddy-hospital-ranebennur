@@ -7,6 +7,34 @@ const tokenFile = path.join(root, "design-system", "brand-tokens.css");
 const scanRoots = ["src", "pages", "components", "layouts", "styles"];
 const extensions = new Set([".astro", ".css", ".scss", ".sass", ".ts", ".tsx", ".js", ".jsx", ".html"]);
 const allowedFonts = new Set(["Manrope", "Source Sans 3", "Anek Kannada", "Noto Sans Kannada"]);
+const allowedFontTokens = new Set([
+  "--font-display",
+  "--font-body",
+  "--font-en-display",
+  "--font-en-body",
+  "--font-kn-display",
+  "--font-kn-body",
+]);
+const allowedColourTokens = new Set([
+  "--brand-navy",
+  "--brand-cyan",
+  "--brand-teal",
+  "--surface-soft",
+  "--surface-mist",
+  "--surface-white",
+  "--text-primary",
+  "--text-secondary",
+  "--color-primary",
+  "--color-accent",
+  "--color-accent-readable",
+  "--color-page",
+  "--color-surface",
+  "--color-surface-muted",
+  "--color-text",
+  "--color-text-muted",
+  "--color-border",
+  "--color-focus",
+]);
 const errors = [];
 
 function walk(dir) {
@@ -18,27 +46,53 @@ function walk(dir) {
   });
 }
 
+function isApprovedToken(value, allowedTokens) {
+  const match = value.match(/^var\((--[a-z-]+)\)$/);
+  return Boolean(match && allowedTokens.has(match[1]));
+}
+
 const files = [...new Set(scanRoots.flatMap((dir) => walk(path.join(root, dir))))];
-const rawColorPattern = /#[0-9a-fA-F]{3,8}|(?:rgb|rgba|hsl|hsla)[ \t]*\(/g;
+const rawColourPattern = /#[0-9a-fA-F]{3,8}|(?:rgb|rgba|hsl|hsla)[ \t]*\(/g;
 const fontFamilyPattern = /font-family[ \t]*:[ \t]*([^;}]+)/gi;
+const colourPropertyPattern = /(?:^|[;{])\s*(?:color|background(?:-color)?|border(?:-color)?|outline-color|fill|stroke)\s*:\s*([^;}]+)/g;
+const safeCssValues = new Set(["inherit", "initial", "unset", "revert", "currentcolor", "transparent", "none"]);
 
 for (const file of files) {
   const relative = path.relative(root, file).replaceAll(path.sep, "/");
   const source = fs.readFileSync(file, "utf8");
-  for (const match of source.matchAll(rawColorPattern)) {
-    errors.push(relative + ': raw colour "' + match[0] + '" — use an approved CSS token');
+
+  for (const match of source.matchAll(rawColourPattern)) {
+    errors.push(relative + ': raw colour "' + match[0] + '" — use an approved design token');
   }
+
   for (const match of source.matchAll(fontFamilyPattern)) {
     const families = match[1].trim().split(",").map((part) => part.trim().replace(/^["']|["']$/g, ""));
     for (const family of families) {
       if (["serif", "sans-serif", "monospace", "system-ui"].includes(family)) continue;
-      if (!allowedFonts.has(family)) errors.push(relative + ': unapproved font family "' + family + '"');
+      if (safeCssValues.has(family.toLowerCase())) continue;
+      if (allowedFonts.has(family)) continue;
+      if (isApprovedToken(family, allowedFontTokens)) continue;
+      errors.push(relative + ': unapproved font family "' + family + '"');
     }
   }
+
+  for (const match of source.matchAll(colourPropertyPattern)) {
+    const value = match[1].trim();
+    if (safeCssValues.has(value.toLowerCase())) continue;
+    if (isApprovedToken(value, allowedColourTokens)) continue;
+    if (/^var\(--[a-z-]+\)$/.test(value)) {
+      errors.push(relative + ': unapproved colour token "' + value + '"');
+      continue;
+    }
+    errors.push(relative + ': colour value "' + value + '" — use an approved design token');
+  }
 }
+
 if (!fs.existsSync(tokenFile)) errors.push("Missing design-system/brand-tokens.css");
+
 if (errors.length) {
-  console.error("Design-token check failed:\n" + errors.map((e) => " - " + e).join("\n"));
+  console.error("Design-token check failed:\n" + errors.map((error) => " - " + error).join("\n"));
   process.exit(1);
 }
+
 console.log("Design-token check passed. Scanned " + files.length + " source file(s).");
