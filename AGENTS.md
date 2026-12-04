@@ -8,6 +8,9 @@
 5. `docs/seo-plan.md`
 6. The shared Ventablk agency standards in `ventablk-agency-os` when available.
 
+## Shared skill source
+The canonical shared workflows live in https://github.com/ventablkco-agency/ventablk-agency-os/tree/main/.agents/skills. For this project, load the relevant `SKILL.md` files explicitly when working in ordinary ChatGPT chat; do not assume the repo URL alone makes them available.
+
 ## Project status
 This is a pre-sales website concept, not an approved official hospital website. The hospital's official information, brand assets, clinical claims, doctors, services, contacts and imagery are not yet verified. Keep placeholders explicit and conspicuous.
 
