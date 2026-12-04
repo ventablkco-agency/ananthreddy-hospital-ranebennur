@@ -3,7 +3,7 @@
 **Status:** Approved creative direction; detailed tokens pending asset and brand verification  
 **Direction:** C — Advanced Medical Excellence  
 **Project stage:** Pre-sales concept  
-**Client display name:** Ananthreddy Hospital (official spelling to verify)
+**Client display name:** Ananthreddy Hospitals (English display name confirmed by agency owner)
 
 ## 1. Creative thesis
 
@@ -13,12 +13,16 @@ Create a digitally confident, clinically credible and human-centred hospital exp
 
 These are concept tokens, not claims about the hospital’s existing brand. Reconcile them with the supplied banner/logo before final approval.
 
-- Primary foundation: deep clinical navy.
-- Secondary surfaces: clean white and cool near-white.
-- Accent: restrained medical teal or muted cyan, used for interaction and emphasis rather than decoration.
-- Neutral text: high-contrast charcoal and cool grey.
+- Primary brand colour: **Banner Navy `#003B7A`** — use for wordmarks once approved, headings, primary buttons, navigation and high-contrast text.
+- Secondary brand colour: **Banner Cyan `#00AFC7`** — use for small accents, active states, icon highlights and restrained graphic details. Do not use this bright cyan for small text on white; its contrast is insufficient for WCAG AA body text.
+- Accessible cyan alternative: **Deep Teal `#007F96`** — use for links or small accent text on white when a cyan-family colour is needed; verify contrast in final components.
+- Neutral canvas: **Soft White `#F7FAFC`**, with pure white `#FFFFFF` for primary surfaces.
+- Cool surface: **Mist `#EAF3F7`** for subtle section backgrounds.
+- Main text: **Ink `#142C42`**; secondary text: **Slate `#53697A`**.
 - Avoid using red as a decorative brand accent; reserve high-attention colours for real urgent/status information.
-- Typography: one distinctive editorial/display family paired with a highly legible sans-serif for body and UI. Verify Kannada glyph coverage and rendering before selecting production fonts.
+- Proposed English typeface: **Manrope** for headings and interface/body text. It has a modern, confident, humanist-geometric tone without looking like a generic default.
+- Proposed Kannada typeface: **Noto Sans Kannada** for Kannada headings, body and interface copy. It is selected for script coverage and legibility, not as a visual substitute for the English face.
+- Use only these two font families in the initial system. Do not add a third display font until real Kannada/English lockups and browser rendering are reviewed.
 - Layout: generous whitespace, strong alignment, asymmetrical editorial moments balanced with simple patient-friendly information layouts.
 - Iconography: consistent SVG icon set; no emoji.
 - Photography: real facility, clinicians and staff images after client permission. Do not imply stock photos depict the hospital.
@@ -71,5 +75,7 @@ No invented years, patient counts, success rates, doctor counts, accreditation, 
 ## 9. Approval record
 
 - Creative direction C selected by agency owner.
-- Final palette, typography, approved brand logo and image treatment: pending review of supplied hospital banner and management input.
+- Proposed palette: banner-derived Navy `#003B7A` + Cyan `#00AFC7`, with accessible neutrals and Deep Teal alternative documented above. Values are visual estimates from the supplied photograph, not sampled from an original brand file.
+- Proposed type pairing: Manrope (English) + Noto Sans Kannada (Kannada). Verify actual font rendering, weights and licensing before production.
+- Approved logo and final image treatment: pending user-created Figma artwork.
 - Hospital management sign-off: pending.
