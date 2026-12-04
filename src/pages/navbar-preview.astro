@@ -1,0 +1,25 @@
+---
+import SiteNavbar from "../components/SiteNavbar.astro";
+import "../../design-system/brand-tokens.css";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ananthreddy Hospitals — Navbar Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Anek+Kannada:wght@500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <SiteNavbar language="en" />
+    <main style="min-height: 65vh; display:grid; place-items:center; padding:48px 24px; text-align:center;">
+      <div>
+        <p style="font-family:var(--font-body); color:var(--color-accent-readable); font-weight:700; letter-spacing:.12em; text-transform:uppercase;">Section 01 · Navigation</p>
+        <h1 style="font-family:var(--font-display); color:var(--color-primary); font-size:clamp(2rem,5vw,4rem); margin:.5rem 0;">Navbar preview</h1>
+        <p style="font-family:var(--font-body); color:var(--color-text-muted); max-width:48ch;">This page exists only to review the navigation component. The hero and following sections have not been built.</p>
+      </div>
+    </main>
+  </body>
+</html>
