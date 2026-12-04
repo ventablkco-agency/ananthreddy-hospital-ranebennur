@@ -21,10 +21,12 @@ The agency owner has selected this palette and font pairing for the website and 
 - Primary surface: **Clean White `#FFFFFF`** for cards and content surfaces.
 - Main text: **Deep Ink `#142C42`**; secondary text: **Slate `#53697A`**.
 - Avoid using red as a decorative brand accent; reserve high-attention colours for real urgent/status information.
-- English typeface: **Manrope** for English headings, body copy, navigation, buttons, labels and numeric UI.
-- Kannada typeface: **Noto Sans Kannada** for Kannada headings, body copy, navigation, buttons, labels and numeric UI wherever Kannada content appears.
+- **English display/headings:** Manrope.
+- **English body/UI:** Source Sans 3.
+- **Kannada display/headings:** Anek Kannada.
+- **Kannada body/UI:** Noto Sans Kannada.
 - **Language parity is mandatory:** English and Kannada have equal importance. Match typographic hierarchy, prominence, contrast, spacing, content completeness and CTA visibility. Do not demote Kannada to a small translation, footnote, secondary toggle or decorative line. Design bilingual layouts deliberately for script-specific line lengths and wrapping.
-- Use only these two font families in the initial system. Both families are available in the current Figma font inventory; verify the production web font files and browser rendering before launch.
+- Use only these four font families. Apply the correct display/body pairing according to each content block's language. Production font files still need to be loaded and tested in the Astro implementation.
 - Layout: generous whitespace, strong alignment, asymmetrical editorial moments balanced with simple patient-friendly information layouts.
 - Iconography: consistent SVG icon set; no emoji.
 - Photography: real facility, clinicians and staff images after client permission. Do not imply stock photos depict the hospital.
@@ -78,7 +80,9 @@ No invented years, patient counts, success rates, doctor counts, accreditation, 
 
 - Creative direction C selected by agency owner.
 - Palette selected by agency owner: Banner Navy `#003B7A`, Banner Cyan `#00AFC7`, Deep Teal `#007F96`, Soft White `#F7FAFC`, Cool Mist `#EAF3F7`, Clean White `#FFFFFF`, Deep Ink `#142C42`, Slate `#53697A`.
-- Typography selected by agency owner: Manrope (English) + Noto Sans Kannada (Kannada), with equal language hierarchy.
+- Typography selected by agency owner: English — Manrope (display) + Source Sans 3 (body/UI); Kannada — Anek Kannada (display) + Noto Sans Kannada (body/UI), with equal language hierarchy.
+- Canonical CSS tokens are stored in `design-system/brand-tokens.css`; usage and restrictions are documented in `design-system/README.md`.
+- Automated source guard: `node scripts/check-design-tokens.mjs`. Run before commits and add to CI when CI is established.
 - The palette and typography have been added to the Figma brand identity frame. Colour values remain banner-photo estimates until original brand source files are supplied or management confirms them.
 - Approved logo and final image treatment: pending user-created Figma artwork.
 - Hospital management sign-off: pending.
