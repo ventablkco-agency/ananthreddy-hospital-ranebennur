@@ -23,6 +23,13 @@ This is a pre-sales website concept, not an approved official hospital website. 
 - Target WCAG 2.2 AA; test keyboard, focus, contrast, labels, zoom/reflow and reduced motion.
 - Optimize responsive images, font loading, JavaScript and layout stability.
 
+## Mandatory brand-token enforcement
+- The only permitted colour palette is the eight values in `design-system/brand-tokens.css`; no extra colours, arbitrary hex/RGB/HSL/named colours, gradients or opacity-derived colour treatments.
+- The only permitted font families are English display Manrope, English body Source Sans 3, Kannada display Anek Kannada and Kannada body Noto Sans Kannada. Do not introduce a fifth font.
+- Import `design-system/brand-tokens.css` once in the global stylesheet and consume only its CSS variables/semantic aliases throughout the site.
+- Apply `lang="en"` or `lang="kn"` to language-specific content blocks so language-aware font tokens resolve correctly. English and Kannada must have equal hierarchy and prominence.
+- Run `node scripts/check-design-tokens.mjs` before every commit. Add the same check to CI when workflows are introduced. Any exception requires explicit owner approval and a documented update to the canonical tokens first.
+
 ## Visual quality
 - Follow `DESIGN.md`; do not apply a generic template or reproduce a previous client’s visual identity.
 - Design a coherent system: type roles, spacing, colour, grid, image treatment, interaction states and responsive behavior.
