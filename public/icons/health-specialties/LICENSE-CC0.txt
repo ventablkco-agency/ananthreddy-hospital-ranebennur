@@ -1,0 +1,7 @@
+CC0 1.0 Universal
+
+A Work made available under CC0 may be used, copied, modified, distributed and performed, even for commercial purposes, all without asking permission, to the greatest extent permitted by law.
+
+No trademark or patent rights are waived. The Work is provided as-is without warranties of any kind.
+
+Full legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
