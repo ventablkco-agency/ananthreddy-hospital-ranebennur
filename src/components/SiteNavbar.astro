@@ -68,12 +68,12 @@ const navItems = [
 </header>
 
 <script>
-  const headers = document.querySelectorAll("[data-site-header]");
+  const headers = document.querySelectorAll<HTMLElement>("[data-site-header]");
   headers.forEach((header) => {
     if (header.dataset.menuReady) return;
     header.dataset.menuReady = "true";
-    const toggle = header.querySelector("[data-menu-toggle]");
-    const panel = header.querySelector("[data-menu-panel]");
+    const toggle = header.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+    const panel = header.querySelector<HTMLDivElement>("[data-menu-panel]");
     const close = () => {
       toggle?.setAttribute("aria-expanded", "false");
       if (panel) panel.hidden = true;
@@ -87,7 +87,7 @@ const navItems = [
       if (event.key === "Escape") close();
     });
     document.addEventListener("click", (event) => {
-      if (!header.contains(event.target)) close();
+      if (event.target instanceof Node && !header.contains(event.target)) close();
     });
   });
 </script>
