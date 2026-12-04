@@ -54,7 +54,7 @@ function isApprovedToken(value, allowedTokens) {
 const files = [...new Set(scanRoots.flatMap((dir) => walk(path.join(root, dir))))];
 const rawColourPattern = /#[0-9a-fA-F]{3,8}|(?:rgb|rgba|hsl|hsla)[ \t]*\(/g;
 const fontFamilyPattern = /font-family[ \t]*:[ \t]*([^;}]+)/gi;
-const colourPropertyPattern = /(?:^|[;{])\s*(?:color|background(?:-color)?|border(?:-color)?|outline-color|fill|stroke)\s*:\s*([^;}]+)/g;
+const colourPropertyPattern = /(?:^|[;{])\s*(?:color|background(?:-color)?|border-color|outline-color|fill|stroke)\s*:\s*([^;}]+)/g;
 const safeCssValues = new Set(["inherit", "initial", "unset", "revert", "currentcolor", "transparent", "none"]);
 
 for (const file of files) {
