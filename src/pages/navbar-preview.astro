@@ -19,19 +19,19 @@ import PregnancyProgressHero from "../components/PregnancyProgressHero.astro";
       min-height: 100svh;
       padding: 24px;
       background:
-        radial-gradient(ellipse at 12% 12%, rgb(0 175 199 / 10%), transparent 38%),
-        linear-gradient(145deg, var(--surface-mist) 0%, #eef8fb 48%, #e3f3f8 100%);
+        radial-gradient(ellipse at 12% 12%, color-mix(in srgb, var(--brand-cyan) 10%, transparent), transparent 38%),
+        linear-gradient(145deg, var(--surface-mist) 0%, color-mix(in srgb, var(--surface-white) 60%, var(--surface-mist)) 48%, var(--surface-mist) 100%);
     }
     .hero-canvas {
       position: relative;
       min-height: calc(100svh - 48px);
       overflow: hidden;
-      border: 1px solid rgb(255 255 255 / 82%);
+      border: 1px solid color-mix(in srgb, var(--surface-white) 82%, transparent);
       border-radius: 34px;
       background:
-        radial-gradient(ellipse at 50% 36%, rgb(255 255 255 / 96%) 0%, rgb(247 250 252 / 88%) 46%, transparent 78%),
-        linear-gradient(135deg, #f8fcfd 0%, #edf8fb 46%, #e7f5f9 100%);
-      box-shadow: 0 22px 70px rgb(0 59 122 / 5%), inset 0 1px 0 rgb(255 255 255 / 95%);
+        radial-gradient(ellipse at 50% 36%, color-mix(in srgb, var(--surface-white) 96%, transparent) 0%, color-mix(in srgb, var(--surface-white) 88%, var(--surface-mist)) 46%, transparent 78%),
+        linear-gradient(135deg, var(--surface-white) 0%, color-mix(in srgb, var(--surface-white) 65%, var(--surface-mist)) 46%, var(--surface-mist) 100%);
+      box-shadow: 0 22px 70px color-mix(in srgb, var(--brand-navy) 5%, transparent), inset 0 1px 0 color-mix(in srgb, var(--surface-white) 95%, transparent);
     }
     @media (max-width: 760px) {
       .hero-stage { padding: 10px; }
