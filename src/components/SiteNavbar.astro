@@ -1,0 +1,224 @@
+---
+interface Props {
+  language?: "en" | "kn";
+}
+
+const { language = "en" } = Astro.props;
+const isKannada = language === "kn";
+const logoSrc = isKannada ? "/brand/logo-kn.svg" : "/brand/logo-en.svg";
+
+const navItems = [
+  { label: isKannada ? "ವಿಭಾಗಗಳು" : "Specialties", href: "/specialties/", icon: "specialties" },
+  { label: isKannada ? "ವೈದ್ಯರು" : "Doctors", href: "/doctors/", icon: "doctors" },
+  { label: isKannada ? "ಸೌಲಭ್ಯಗಳು" : "Facilities", href: "/facilities/", icon: "facilities" },
+  { label: isKannada ? "ಸಂಪರ್ಕ" : "Contact", href: "/contact/", icon: "contact" },
+];
+
+const menuItems = [
+  { label: isKannada ? "ಆಸ್ಪತ್ರೆಯ ಬಗ್ಗೆ" : "About the hospital", href: "/about/" },
+  { label: isKannada ? "ಎಲ್ಲಾ ವಿಭಾಗಗಳು" : "All specialties", href: "/specialties/" },
+  { label: isKannada ? "ವೈದ್ಯರ ತಂಡ" : "Our doctors", href: "/doctors/" },
+  { label: isKannada ? "ಸ್ಕ್ಯಾನಿಂಗ್ ಮತ್ತು ಡಯಾಗ್ನೋಸ್ಟಿಕ್ಸ್" : "Scanning & diagnostics", href: "/diagnostics/" },
+  { label: isKannada ? "ಸೌಲಭ್ಯಗಳು" : "Facilities", href: "/facilities/" },
+  { label: isKannada ? "ಸ್ಥಳ ಮತ್ತು ಸಂಪರ್ಕ" : "Location & contact", href: "/contact/" },
+];
+---
+
+<header class="site-header" data-site-header>
+  <nav class="nav-shell" aria-label={isKannada ? "ಮುಖ್ಯ ನ್ಯಾವಿಗೇಶನ್" : "Main navigation"}>
+    <a class="brand-link" href="/" aria-label={isKannada ? "ಅನಂತರೆಡ್ಡಿ ಹಾಸ್ಪಿಟಲ್ಸ್ ಮುಖಪುಟ" : "Ananthreddy Hospitals home"}>
+      <img class="brand-logo" src={logoSrc} alt={isKannada ? "ಅನಂತರೆಡ್ಡಿ ಹಾಸ್ಪಿಟಲ್ಸ್" : "Ananthreddy Hospitals"} width={isKannada ? 516 : 712} height={isKannada ? 162 : 160} decoding="async" />
+    </a>
+
+    <div class="nav-cluster" aria-label={isKannada ? "ಮುಖ್ಯ ಪುಟಗಳು" : "Explore the hospital"}>
+      <a class="nav-home" href="/" aria-label={isKannada ? "ಮುಖಪುಟ" : "Home"} title={isKannada ? "ಮುಖಪುಟ" : "Home"}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.8l8.5 6.7v9.2a.8.8 0 0 1-.8.8h-5.1v-6.2H9.4v6.2H4.3a.8.8 0 0 1-.8-.8z"/></svg>
+      </a>
+      <div class="nav-links">
+        {navItems.map((item) => (
+          <a class="nav-icon-link" href={item.href} aria-label={item.label} title={item.label}>
+            {item.icon === "specialties" && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16M7 7l10 10M17 7 7 17" /></svg>}
+            {item.icon === "doctors" && <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.2"/><path d="M5.2 20c.5-3.8 2.8-5.8 6.8-5.8s6.3 2 6.8 5.8M18 4.5a3.2 3.2 0 0 1 1.4 6.1M19 15.3c1.3.8 2.1 2.1 2.4 4"/></svg>}
+            {item.icon === "facilities" && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5.5L12 3l8 2.5V20M8 8h1M15 8h1M8 12h1M15 12h1M10 20v-4h4v4"/></svg>}
+            {item.icon === "contact" && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <a class="profile-link" href="/doctors/" aria-label={isKannada ? "ವೈದ್ಯರ ತಂಡ" : "Meet our doctors"}>
+        <span class="profile-avatar" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <circle cx="24" cy="24" r="24" fill="var(--surface-mist)" />
+            <path d="M7 47c1.5-9.8 7.4-15 17-15s15.5 5.2 17 15" fill="var(--surface-white)" />
+            <path d="m17 34 7 8 7-8 4 13H13z" fill="var(--brand-navy)" />
+            <path d="M14 23c-2-8 1.5-16 10-16 8.5 0 12 7 10 16l-2 9c-1 5-5 8-8 8s-7-3-8-8z" fill="var(--text-primary)" />
+            <path d="M16.3 20.2c0-7.1 3.2-11.3 8-11.3s8 4.2 8 11.3v3.2c0 6-3.6 10-8 10s-8-4-8-10z" fill="var(--surface-mist)" />
+            <path d="M15.8 21c-.5-8.2 3.3-13.2 9-13.2 4.6 0 7.8 3.3 8 9.2-2.5-.6-4.3-2-5.7-4.1-2.2 3-5.8 4.6-11.3 4.8" fill="var(--text-primary)" />
+            <path d="M16 19c-2 5-2 12 1 17l-4 3-2-11 2-11zM32 17l4 5-1 12-3 3c2-8 2-13 0-20" fill="var(--text-primary)" />
+            <path d="M20 24.5h.1M28 24.5h.1M21.5 29c1.6 1.2 3.4 1.2 5 0" stroke="var(--text-primary)" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M21 34v3.2l3 3 3-3V34" fill="var(--surface-white)" />
+            <path d="M24 36.5v4" stroke="var(--brand-cyan)" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="profile-copy">
+          <span class="profile-name">{isKannada ? "ನಮ್ಮ ವೈದ್ಯರು" : "Our Doctors"}</span>
+          <span class="profile-role">{isKannada ? "ವೈದ್ಯರ ತಂಡವನ್ನು ಭೇಟಿ ಮಾಡಿ" : "Meet the team"}</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label={isKannada ? "ಮೆನು ತೆರೆಯಿರಿ" : "Open menu"} data-open-label={isKannada ? "ಮೆನು ತೆರೆಯಿರಿ" : "Open menu"} data-close-label={isKannada ? "ಮೆನು ಮುಚ್ಚಿರಿ" : "Close menu"} data-menu-toggle>
+        <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="menu-panel" id="site-menu" data-menu-panel hidden>
+    <div class="menu-panel__top">
+      <div>
+        <span class="menu-panel__eyebrow">{isKannada ? "ಅನಂತರೆಡ್ಡಿ ಹಾಸ್ಪಿಟಲ್ಸ್" : "ANANTHREDDY HOSPITALS"}</span>
+        <p>{isKannada ? "ಆರೋಗ್ಯ ಸೇವೆಗಳು, ವೈದ್ಯರು ಮತ್ತು ಸಂಪರ್ಕ ಮಾಹಿತಿ." : "Find the care, people and information you need."}</p>
+      </div>
+    </div>
+    <div class="menu-panel__links">
+      {menuItems.map((item, index) => (
+        <a href={item.href}>
+          <span class="menu-panel__number">0{index + 1}</span>
+          <span class="menu-panel__label">{item.label}</span>
+          <span class="menu-panel__arrow" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+    <div class="menu-panel__footer">
+      <div>
+        <span class="menu-panel__footer-label">{isKannada ? "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ವಿಚಾರಣೆ" : "NEED AN APPOINTMENT?"}</span>
+        <p>{isKannada ? "ನಮ್ಮ ತಂಡವನ್ನು ಸಂಪರ್ಕಿಸಿ." : "Speak to our team for assistance."}</p>
+      </div>
+      <a class="menu-appointment" href="/appointments/">{isKannada ? "ವಿಚಾರಿಸಿ" : "Enquire"} <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</header>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-site-header]").forEach((header) => {
+    if (header.dataset.menuReady === "true") return;
+    header.dataset.menuReady = "true";
+    const toggle = header.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+    const panel = header.querySelector<HTMLDivElement>("[data-menu-panel]");
+    const closeMenu = (restoreFocus = false) => {
+      toggle?.setAttribute("aria-expanded", "false");
+      if (toggle?.dataset.openLabel) toggle.setAttribute("aria-label", toggle.dataset.openLabel);
+      if (panel) panel.hidden = true;
+      if (restoreFocus) toggle?.focus();
+    };
+    toggle?.addEventListener("click", () => {
+      const opening = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(opening));
+      const label = opening ? toggle.dataset.closeLabel : toggle.dataset.openLabel;
+      if (label) toggle.setAttribute("aria-label", label);
+      if (panel) panel.hidden = !opening;
+    });
+    panel?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => closeMenu()));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") closeMenu(true);
+    });
+    document.addEventListener("click", (event) => {
+      if (event.target instanceof Node && !header.contains(event.target)) closeMenu();
+    });
+  });
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: clamp(16px, 2.4vw, 28px);
+    left: 50%;
+    z-index: 100;
+    width: min(calc(100% - clamp(32px, 6vw, 96px)), 1500px);
+    transform: translateX(-50%);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+  }
+  .nav-shell {
+    min-height: 86px;
+    display: grid;
+    grid-template-columns: minmax(190px, 1fr) auto minmax(210px, 1fr);
+    align-items: center;
+    gap: clamp(16px, 2.5vw, 38px);
+    padding: 12px 18px 12px 28px;
+    border: 1px solid color-mix(in srgb, var(--surface-white) 90%, transparent);
+    border-radius: 27px;
+    background: color-mix(in srgb, var(--surface-white) 88%, transparent);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 12px 34px color-mix(in srgb, var(--brand-navy) 6%, transparent), inset 0 1px 0 var(--surface-white);
+  }
+  .brand-link { display: inline-flex; align-items: center; width: fit-content; min-width: 0; }
+  .brand-logo { display: block; width: clamp(150px, 14vw, 190px); height: auto; max-height: 46px; object-fit: contain; object-position: left center; }
+  .nav-cluster { display: flex; align-items: center; gap: 7px; padding: 5px; border-radius: 999px; background: var(--surface-soft); }
+  .nav-home { width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center; border-radius: 50%; background: var(--brand-navy); color: var(--surface-white); transition: transform 160ms ease, background-color 160ms ease; }
+  .nav-home:hover { background: var(--brand-teal); transform: translateY(-1px); }
+  .nav-home svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .nav-links { display: flex; align-items: center; gap: 2px; }
+  .nav-icon-link { width: 39px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: var(--text-secondary); transition: color 160ms ease, background-color 160ms ease; }
+  .nav-icon-link:hover, .nav-icon-link:focus-visible { color: var(--brand-navy); background: var(--surface-mist); }
+  .nav-icon-link svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+  .nav-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-width: 0; }
+  .profile-link { display: inline-flex; align-items: center; gap: 9px; min-width: 0; padding: 4px 13px 4px 5px; border-radius: 999px; background: var(--surface-soft); color: var(--text-primary); text-decoration: none; transition: background-color 160ms ease; }
+  .profile-link:hover, .profile-link:focus-visible { background: var(--surface-mist); }
+  .profile-avatar { width: 38px; height: 38px; flex: 0 0 38px; overflow: hidden; border-radius: 50%; }
+  .profile-avatar svg { width: 100%; height: 100%; }
+  .profile-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .profile-name { font-family: var(--font-display); font-size: 11px; line-height: 1.2; font-weight: 750; white-space: nowrap; }
+  .profile-role { color: var(--text-secondary); font-size: 9px; line-height: 1.2; white-space: nowrap; }
+  .menu-toggle { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--brand-navy); color: var(--surface-white); cursor: pointer; transition: background-color 160ms ease, transform 160ms ease; }
+  .menu-toggle:hover { background: var(--brand-teal); }
+  .menu-toggle:active { transform: scale(.96); }
+  .menu-toggle__icon { width: 16px; display: grid; gap: 4px; }
+  .menu-toggle__icon i { display: block; width: 16px; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform 160ms ease; }
+  .menu-toggle[aria-expanded="true"] .menu-toggle__icon i:first-child { transform: translateY(2.75px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] .menu-toggle__icon i:last-child { transform: translateY(-2.75px) rotate(-45deg); }
+  .menu-panel { position: absolute; top: calc(100% + 10px); right: 0; width: min(560px, 100%); padding: 26px; border: 1px solid var(--color-border); border-radius: 24px; background: var(--surface-white); box-shadow: 0 18px 50px color-mix(in srgb, var(--brand-navy) 12%, transparent); }
+  .menu-panel[hidden] { display: none; }
+  .menu-panel__top { padding-bottom: 18px; }
+  .menu-panel__eyebrow, .menu-panel__footer-label { color: var(--brand-teal); font-size: 9px; font-weight: 800; letter-spacing: .13em; }
+  .menu-panel__top p { max-width: 34ch; margin: 7px 0 0; color: var(--text-secondary); font-size: 13px; }
+  .menu-panel__links { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--color-border); }
+  .menu-panel__links a { min-width: 0; display: grid; grid-template-columns: 25px minmax(0, 1fr) 16px; align-items: center; gap: 8px; padding: 13px 8px 13px 0; border-bottom: 1px solid var(--color-border); color: var(--text-primary); text-decoration: none; }
+  .menu-panel__links a:nth-child(odd) { margin-right: 16px; }
+  .menu-panel__links a:hover { color: var(--brand-teal); }
+  .menu-panel__number { color: var(--text-secondary); font-size: 9px; font-variant-numeric: tabular-nums; }
+  .menu-panel__label { font-size: 12px; font-weight: 650; }
+  .menu-panel__arrow { color: var(--brand-teal); font-size: 14px; }
+  .menu-panel__footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; padding: 15px 16px; border-radius: 16px; background: var(--surface-soft); }
+  .menu-panel__footer p { margin: 4px 0 0; color: var(--text-secondary); font-size: 11px; }
+  .menu-appointment { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; padding: 10px 14px; border-radius: 999px; background: var(--brand-navy); color: var(--surface-white); text-decoration: none; font-size: 11px; font-weight: 750; }
+  @media (max-width: 920px) {
+    .nav-shell { grid-template-columns: minmax(130px, 1fr) auto; gap: 12px; }
+    .nav-cluster { grid-column: 1; grid-row: 1; justify-self: start; }
+    .brand-link { display: none; }
+    .nav-actions { grid-column: 2; grid-row: 1; }
+  }
+  @media (max-width: 620px) {
+    .site-header { top: 14px; width: calc(100% - 28px); }
+    .nav-shell { min-height: 70px; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; padding: 8px 9px 8px 12px; border-radius: 21px; }
+    .brand-link { display: inline-flex; }
+    .brand-logo { width: clamp(112px, 34vw, 148px); max-height: 36px; }
+    .nav-cluster { display: none; }
+    .nav-actions { grid-column: 2; grid-row: 1; gap: 7px; }
+    .profile-link { gap: 7px; padding: 3px 8px 3px 3px; }
+    .profile-avatar { width: 34px; height: 34px; flex-basis: 34px; }
+    .profile-name { font-size: 10px; }
+    .profile-role { font-size: 8px; }
+    .menu-toggle { width: 40px; height: 40px; flex-basis: 40px; }
+    .menu-panel { top: calc(100% + 8px); width: 100%; padding: 20px; border-radius: 20px; }
+    .menu-panel__links { grid-template-columns: 1fr; }
+    .menu-panel__links a:nth-child(odd) { margin-right: 0; }
+    .menu-panel__footer { align-items: flex-start; flex-direction: column; }
+  }
+  @media (max-width: 370px) { .profile-copy { display: none; } .brand-logo { width: 112px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-home, .nav-icon-link, .profile-link, .menu-toggle, .menu-toggle__icon i { transition: none; }
+  }
+</style>
