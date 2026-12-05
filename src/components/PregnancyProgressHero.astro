@@ -2,8 +2,9 @@
 interface Props {
   imageSrc?: string;
 }
+
 const { imageSrc = "/images/hero/ananthreddy-maternity-hero.webp" } = Astro.props;
-const weeks = Array.from({ length: 17 }, (_, index) => index + 24);
+const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
 ---
 
 <section class="pregnancy-hero" aria-labelledby="pregnancy-title">
@@ -12,6 +13,7 @@ const weeks = Array.from({ length: 17 }, (_, index) => index + 24);
 
     <div class="woman-stage">
       <div class="woman-aura" aria-hidden="true"></div>
+
       <img
         class="maternity-woman"
         src={imageSrc}
@@ -23,49 +25,82 @@ const weeks = Array.from({ length: 17 }, (_, index) => index + 24);
         decoding="async"
       />
 
-      <div class="week-ticker" data-week-ticker role="group" aria-label="Pregnancy week selector. Drag left or right to move the week marker around the ring.">
+      <div class="week-ticker" data-week-ticker>
+        <!-- Rear half: painted first, so the woman's cut-out naturally occludes it. -->
         <div class="ticker-half ticker-half--back" aria-hidden="true">
-          <div class="ticker-plane">
-            <svg viewBox="0 0 760 300" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="ticker-band-back" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="var(--brand-cyan)" stop-opacity=".20" />
-                  <stop offset="1" stop-color="var(--brand-cyan)" stop-opacity=".08" />
-                </linearGradient>
-              </defs>
-              <ellipse cx="380" cy="150" rx="350" ry="91" fill="url(#ticker-band-back)" />
-              <ellipse cx="380" cy="150" rx="350" ry="91" fill="none" stroke="var(--brand-cyan)" stroke-opacity=".52" stroke-width="2" />
-              <ellipse cx="380" cy="150" rx="338" ry="80" fill="none" stroke="white" stroke-opacity=".75" stroke-width="2" />
-              <path d="M31 150 C130 58 270 55 380 59 C505 63 630 91 729 150" fill="none" stroke="white" stroke-opacity=".78" stroke-width="2" />
-            </svg>
-          </div>
+          <svg class="ticker-art" viewBox="0 0 760 300" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="ticker-glass-back" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="var(--brand-cyan)" stop-opacity=".17" />
+                <stop offset="1" stop-color="var(--brand-cyan)" stop-opacity=".08" />
+              </linearGradient>
+            </defs>
+            <path
+              class="ticker-band"
+              fill="url(#ticker-glass-back)"
+              fill-rule="evenodd"
+              d="M30 150 A350 112 0 1 0 730 150 A350 112 0 1 0 30 150 Z M56 150 A324 78 0 1 1 704 150 A324 78 0 1 1 56 150 Z"
+            />
+            <ellipse cx="380" cy="150" rx="350" ry="112" fill="none" stroke="var(--brand-cyan)" stroke-opacity=".58" stroke-width="2" />
+            <ellipse cx="380" cy="150" rx="324" ry="78" fill="none" stroke="var(--surface-white)" stroke-opacity=".68" stroke-width="1.5" />
+            <path d="M31 150 C128 73 245 42 380 38 C515 42 632 73 729 150" fill="none" stroke="var(--surface-white)" stroke-opacity=".78" stroke-width="2" />
+          </svg>
           <div class="ticker-labels" data-ticker-labels-back>
-            {weeks.map((week) => <span class="ticker-week" data-week-marker={week}>{week}</span>)}
+            {weeks.map((week) => (
+              <span class="ticker-week" data-week-marker={week}>
+                <i></i><b>{week}</b>
+              </span>
+            ))}
           </div>
         </div>
 
+        <!-- Front half: painted after the woman, so it crosses the foreground of her bump. -->
         <div class="ticker-half ticker-half--front" aria-hidden="true">
-          <div class="ticker-plane">
-            <svg viewBox="0 0 760 300" preserveAspectRatio="none">
-              <ellipse cx="380" cy="150" rx="350" ry="91" fill="var(--brand-cyan)" fill-opacity=".12" />
-              <ellipse cx="380" cy="150" rx="350" ry="91" fill="none" stroke="var(--brand-cyan)" stroke-opacity=".42" stroke-width="2" />
-              <ellipse cx="380" cy="150" rx="338" ry="80" fill="none" stroke="white" stroke-opacity=".72" stroke-width="2" />
-              <path d="M31 150 C130 242 270 245 380 241 C505 237 630 209 729 150" fill="none" stroke="white" stroke-opacity=".82" stroke-width="2" />
-            </svg>
-          </div>
+          <svg class="ticker-art" viewBox="0 0 760 300" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="ticker-glass-front" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="var(--brand-cyan)" stop-opacity=".12" />
+                <stop offset="1" stop-color="var(--brand-cyan)" stop-opacity=".23" />
+              </linearGradient>
+            </defs>
+            <path
+              class="ticker-band"
+              fill="url(#ticker-glass-front)"
+              fill-rule="evenodd"
+              d="M30 150 A350 112 0 1 0 730 150 A350 112 0 1 0 30 150 Z M56 150 A324 78 0 1 1 704 150 A324 78 0 1 1 56 150 Z"
+            />
+            <ellipse cx="380" cy="150" rx="350" ry="112" fill="none" stroke="var(--brand-cyan)" stroke-opacity=".68" stroke-width="2" />
+            <ellipse cx="380" cy="150" rx="324" ry="78" fill="none" stroke="var(--surface-white)" stroke-opacity=".88" stroke-width="1.7" />
+            <path d="M31 150 C128 227 245 258 380 262 C515 258 632 227 729 150" fill="none" stroke="var(--surface-white)" stroke-opacity=".9" stroke-width="2" />
+          </svg>
           <div class="ticker-labels" data-ticker-labels-front>
-            {weeks.map((week) => <span class="ticker-week" data-week-marker={week}>{week}</span>)}
+            {weeks.map((week) => (
+              <span class="ticker-week" data-week-marker={week}>
+                <i></i><b>{week}</b>
+              </span>
+            ))}
           </div>
         </div>
 
-        <div class="active-week" aria-live="polite">
+        <div class="active-week" aria-hidden="true">
           <span class="active-week__number" data-active-week>32</span>
           <span class="active-week__unit">WEEK</span>
         </div>
-        <div class="trimester-label" data-trimester-label aria-live="polite">THIRD TRIMESTER</div>
-        <div class="week-caption" data-week-caption>32 weeks · Baby's growth</div>
 
-        <input class="week-range" type="range" min="24" max="40" value="32" step="1" aria-label="Select pregnancy week" aria-valuetext="Week 32, third trimester" data-week-range />
+        <div class="trimester-label" data-trimester-label aria-live="polite">THIRD TRIMESTER</div>
+        <p class="week-caption" data-week-caption aria-live="polite">32 weeks · Pregnancy progress</p>
+
+        <input
+          class="week-range"
+          type="range"
+          min="1"
+          max="40"
+          value="32"
+          step="1"
+          aria-label="Select pregnancy week"
+          aria-valuetext="Week 32, third trimester"
+          data-week-range
+        />
       </div>
 
       <div class="rotate-hint" aria-hidden="true">
@@ -74,6 +109,25 @@ const weeks = Array.from({ length: 17 }, (_, index) => index + 24);
         </svg>
         <span>Drag left or right to explore</span>
       </div>
+
+      <button
+        class="ticker-sound"
+        type="button"
+        data-sound-toggle
+        aria-pressed="false"
+        aria-label="Enable dial sound"
+        title="Enable dial sound"
+      >
+        <svg class="sound-icon sound-icon--off" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 10v4h4l5 4V6l-5 4H4Z" />
+          <path d="m17 9 5 6m0-6-5 6" />
+        </svg>
+        <svg class="sound-icon sound-icon--on" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 10v4h4l5 4V6l-5 4H4Z" />
+          <path d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12" />
+        </svg>
+        <span data-sound-label>Sound off</span>
+      </button>
     </div>
   </div>
 </section>
@@ -87,50 +141,84 @@ const weeks = Array.from({ length: 17 }, (_, index) => index + 24);
     const output = ticker.querySelector<HTMLElement>("[data-active-week]");
     const trimesterOutput = ticker.querySelector<HTMLElement>("[data-trimester-label]");
     const caption = ticker.querySelector<HTMLElement>("[data-week-caption]");
+    const soundToggle = ticker.querySelector<HTMLButtonElement>("[data-sound-toggle]");
+    const soundLabel = ticker.querySelector<HTMLElement>("[data-sound-label]");
     const markerSets = [
       ticker.querySelectorAll<HTMLElement>("[data-ticker-labels-back] [data-week-marker]"),
       ticker.querySelectorAll<HTMLElement>("[data-ticker-labels-front] [data-week-marker]")
     ];
-    if (!range || !output || !trimesterOutput || !caption) return;
 
+    if (!range || !output || !trimesterOutput || !caption || !soundToggle || !soundLabel) return;
+
+    const MIN_WEEK = 1;
+    const MAX_WEEK = 40;
+    const TAU = Math.PI * 2;
     let currentWeek = Number(range.value);
     let startX = 0;
     let startWeek = currentWeek;
     let dragging = false;
+    let soundEnabled = false;
+    let audioContext: AudioContext | null = null;
 
-    const trimesterFor = (week: number) =>
-      week < 14 ? "FIRST TRIMESTER" : week < 28 ? "SECOND TRIMESTER" : "THIRD TRIMESTER";
+    const trimesterFor = (week: number) => {
+      if (week <= 13) return "FIRST TRIMESTER";
+      if (week <= 27) return "SECOND TRIMESTER";
+      return "THIRD TRIMESTER";
+    };
+
+    const playTick = (finalTick = false) => {
+      if (!soundEnabled || !audioContext || audioContext.state !== "running") return;
+      const now = audioContext.currentTime;
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = "triangle";
+      oscillator.frequency.setValueAtTime(finalTick ? 1120 : 1680, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(finalTick ? 0.055 : 0.032, now + 0.002);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + (finalTick ? 0.038 : 0.022));
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(now);
+      oscillator.stop(now + (finalTick ? 0.04 : 0.024));
+    };
 
     const positionMarkers = (week: number) => {
       markerSets.forEach((markers) => {
         markers.forEach((marker) => {
           const markerWeek = Number(marker.dataset.weekMarker);
-          const angle = Math.PI / 2 + ((markerWeek - week) / 17) * Math.PI * 2;
-          const x = 50 + 45.8 * Math.cos(angle);
-          const y = 50 + 39.5 * Math.sin(angle);
+          // The selected week is always brought to the front-most point of the fixed ellipse.
+          const angle = Math.PI / 2 + ((markerWeek - week) / MAX_WEEK) * TAU;
+          const x = 50 + 46.05 * Math.cos(angle);
+          const y = 50 + 37.33 * Math.sin(angle);
           marker.style.left = x + "%";
           marker.style.top = y + "%";
           marker.classList.toggle("is-current", markerWeek === week);
+          const tick = marker.querySelector<HTMLElement>("i");
+          if (tick) tick.style.transform = "translateX(-50%) rotate(" + (angle * 180 / Math.PI + 90) + "deg)";
         });
       });
     };
 
-    const render = (week: number) => {
-      currentWeek = Math.max(24, Math.min(40, Math.round(week)));
+    const render = (week: number, withSound = true) => {
+      const nextWeek = Math.max(MIN_WEEK, Math.min(MAX_WEEK, Math.round(week)));
+      const changed = nextWeek !== currentWeek;
+      currentWeek = nextWeek;
       range.value = String(currentWeek);
       output.textContent = String(currentWeek);
       const trimester = trimesterFor(currentWeek);
       trimesterOutput.textContent = trimester;
-      caption.textContent = currentWeek + " weeks · Baby's growth";
+      caption.textContent = currentWeek + " weeks · Pregnancy progress";
       range.setAttribute("aria-valuetext", "Week " + currentWeek + ", " + trimester.toLowerCase());
+      range.setAttribute("aria-valuenow", String(currentWeek));
       ticker.dataset.week = String(currentWeek);
       positionMarkers(currentWeek);
+      if (changed && withSound) playTick();
     };
 
     range.addEventListener("input", () => render(Number(range.value)));
 
     ticker.addEventListener("pointerdown", (event) => {
-      if ((event.target as HTMLElement).closest("input")) return;
+      if ((event.target as HTMLElement).closest("button, input")) return;
       dragging = true;
       startX = event.clientX;
       startWeek = currentWeek;
@@ -140,31 +228,64 @@ const weeks = Array.from({ length: 17 }, (_, index) => index + 24);
 
     ticker.addEventListener("pointermove", (event) => {
       if (!dragging) return;
-      render(startWeek + Math.round((event.clientX - startX) / 20));
+      const pixelsPerWeek = Math.max(12, ticker.getBoundingClientRect().width / MAX_WEEK);
+      // Dragging left advances the dial; dragging right moves it backwards.
+      render(startWeek + Math.round((startX - event.clientX) / pixelsPerWeek));
     });
 
     const stopDragging = () => {
+      if (!dragging) return;
       dragging = false;
       ticker.classList.remove("is-dragging");
+      playTick(true);
     };
     ticker.addEventListener("pointerup", stopDragging);
     ticker.addEventListener("pointercancel", stopDragging);
     ticker.addEventListener("lostpointercapture", stopDragging);
 
-    ticker.addEventListener("keydown", (event) => {
+    range.addEventListener("keydown", (event) => {
       if (event.key === "ArrowRight" || event.key === "ArrowUp") {
         event.preventDefault();
         render(currentWeek + 1);
       } else if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
         event.preventDefault();
         render(currentWeek - 1);
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        render(MIN_WEEK);
+      } else if (event.key === "End") {
+        event.preventDefault();
+        render(MAX_WEEK);
       }
     });
-    ticker.tabIndex = 0;
-    ticker.setAttribute("role", "slider");
-    ticker.setAttribute("aria-valuemin", "24");
-    ticker.setAttribute("aria-valuemax", "40");
-    render(currentWeek);
+
+    soundToggle.addEventListener("click", async () => {
+      const AudioContextConstructor = window.AudioContext ||
+        (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AudioContextConstructor) {
+        soundLabel.textContent = "Sound unavailable";
+        soundToggle.setAttribute("aria-label", "Sound unavailable in this browser");
+        return;
+      }
+
+      if (!audioContext) audioContext = new AudioContextConstructor();
+      if (!soundEnabled) {
+        await audioContext.resume();
+        soundEnabled = true;
+        soundToggle.setAttribute("aria-pressed", "true");
+        soundToggle.setAttribute("aria-label", "Mute dial sound");
+        soundToggle.title = "Mute dial sound";
+        soundLabel.textContent = "Sound on";
+      } else {
+        soundEnabled = false;
+        soundToggle.setAttribute("aria-pressed", "false");
+        soundToggle.setAttribute("aria-label", "Enable dial sound");
+        soundToggle.title = "Enable dial sound";
+        soundLabel.textContent = "Sound off";
+      }
+    });
+
+    render(currentWeek, false);
   });
 </script>
 
@@ -226,6 +347,7 @@ const weeks = Array.from({ length: 17 }, (_, index) => index + 24);
     border-radius: 50%;
     background: radial-gradient(circle, color-mix(in srgb, var(--brand-cyan) 10%, var(--surface-white)) 0%, color-mix(in srgb, var(--surface-white) 50%, transparent) 48%, transparent 72%);
     filter: blur(12px);
+    pointer-events: none;
   }
 
   .maternity-woman {
@@ -254,9 +376,10 @@ const weeks = Array.from({ length: 17 }, (_, index) => index + 24);
     cursor: grab;
     touch-action: pan-y;
     user-select: none;
-    outline-offset: 8px;
+    outline: none;
   }
   .week-ticker.is-dragging { cursor: grabbing; }
+  .week-ticker:focus-within { outline: 2px solid var(--color-focus); outline-offset: 7px; border-radius: 50%; }
 
   .ticker-half {
     position: absolute;
@@ -266,20 +389,15 @@ const weeks = Array.from({ length: 17 }, (_, index) => index + 24);
   }
   .ticker-half--back {
     z-index: 1;
-    clip-path: inset(0 0 49.5% 0);
+    clip-path: inset(0 0 50% 0);
   }
   .ticker-half--front {
     z-index: 3;
-    clip-path: inset(49.5% 0 0 0);
+    clip-path: inset(50% 0 0 0);
   }
-  .ticker-plane {
+  .ticker-art {
     position: absolute;
     inset: 0;
-    transform: perspective(1100px) rotateX(57deg) rotateZ(-7deg);
-    transform-origin: center;
-    transform-style: preserve-3d;
-  }
-  .ticker-plane svg {
     width: 100%;
     height: 100%;
     overflow: visible;
@@ -287,24 +405,38 @@ const weeks = Array.from({ length: 17 }, (_, index) => index + 24);
   .ticker-labels {
     position: absolute;
     inset: 0;
-    transform: perspective(1100px) rotateX(57deg) rotateZ(-7deg);
-    transform-origin: center;
-    transform-style: preserve-3d;
+    pointer-events: none;
   }
   .ticker-week {
     position: absolute;
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 22px;
+    width: 30px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     transform: translate(-50%, -50%);
     color: var(--brand-navy);
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 650;
     font-variant-numeric: tabular-nums;
-    text-shadow: 0 1px 2px rgb(255 255 255 / 45%);
+    text-shadow: 0 1px 2px var(--surface-white);
   }
-  .ticker-week.is-current { opacity: 0; }
+  .ticker-week i {
+    position: absolute;
+    top: 1px;
+    left: 50%;
+    width: 1px;
+    height: 7px;
+    transform-origin: 50% 13px;
+    background: var(--brand-teal);
+    opacity: .72;
+  }
+  .ticker-week b {
+    position: relative;
+    z-index: 1;
+    font-weight: 700;
+  }
+  .ticker-week.is-current b { opacity: 0; }
 
   .active-week {
     position: absolute;
@@ -340,7 +472,7 @@ const weeks = Array.from({ length: 17 }, (_, index) => index + 24);
     transform: translate(-50%, -50%);
     color: var(--brand-teal);
     font-size: 8px;
-    font-weight: 700;
+    font-weight: 750;
     letter-spacing: .16em;
     white-space: nowrap;
     pointer-events: none;
@@ -350,6 +482,7 @@ const weeks = Array.from({ length: 17 }, (_, index) => index + 24);
     z-index: 4;
     left: 50%;
     top: 88%;
+    margin: 0;
     transform: translate(-50%, -50%);
     color: var(--text-secondary);
     font-size: 10px;
@@ -360,11 +493,22 @@ const weeks = Array.from({ length: 17 }, (_, index) => index + 24);
 
   .week-range {
     position: absolute;
-    left: -10000px;
+    left: 50%;
+    top: 50%;
     width: 1px;
     height: 1px;
-    opacity: 0;
-    pointer-events: none;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .week-range:focus-visible {
+    width: 36px;
+    height: 36px;
+    clip-path: none;
+    left: calc(50% + 54px);
+    top: 70%;
+    z-index: 6;
+    accent-color: var(--brand-navy);
   }
 
   .rotate-hint {
@@ -385,17 +529,47 @@ const weeks = Array.from({ length: 17 }, (_, index) => index + 24);
   .rotate-hint svg { width: 25px; height: 31px; animation: hand-nudge 2s ease-in-out infinite; }
   @keyframes hand-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
 
+  .ticker-sound {
+    position: absolute;
+    z-index: 6;
+    right: 3%;
+    bottom: 2%;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 30px;
+    padding: 5px 9px;
+    border: 1px solid var(--surface-mist);
+    border-radius: 999px;
+    background: var(--surface-white);
+    color: var(--text-secondary);
+    font-size: 9px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+  }
+  .ticker-sound:hover, .ticker-sound[aria-pressed="true"] {
+    border-color: var(--brand-cyan);
+    color: var(--brand-navy);
+    background: var(--surface-soft);
+  }
+  .sound-icon { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .sound-icon--on { display: none; }
+  .ticker-sound[aria-pressed="true"] .sound-icon--off { display: none; }
+  .ticker-sound[aria-pressed="true"] .sound-icon--on { display: block; }
+
   @media (max-width: 760px) {
     .pregnancy-hero { min-height: 820px; padding: 112px 10px 18px; }
     .hero-stage { height: 690px; min-height: 0; }
     .pregnancy-hero h1 { top: 5%; left: 57%; font-size: clamp(26px, 6vw, 36px); }
     .maternity-woman { height: 84%; max-width: 96vw; }
     .week-ticker { top: 56%; width: min(720px, 96vw); }
-    .ticker-week { font-size: 9px; }
+    .ticker-week { font-size: 8px; }
     .active-week { top: 70%; width: 54px; }
     .trimester-label { top: 55%; font-size: 7px; }
     .week-caption { top: 88%; font-size: 9px; }
     .rotate-hint { bottom: 0; }
+    .ticker-sound { right: 1%; bottom: 1%; }
   }
 
   @media (max-width: 420px) {
@@ -404,14 +578,16 @@ const weeks = Array.from({ length: 17 }, (_, index) => index + 24);
     .pregnancy-hero h1 { top: 4%; left: 55%; font-size: 25px; }
     .maternity-woman { height: 78%; max-width: 112vw; }
     .week-ticker { top: 56%; width: 112vw; }
-    .ticker-week { font-size: 8px; }
+    .ticker-week { width: 24px; font-size: 7px; }
     .active-week { top: 70%; width: 48px; }
     .trimester-label { top: 55%; font-size: 6px; letter-spacing: .12em; }
     .week-caption { top: 88%; font-size: 8px; }
     .rotate-hint { font-size: 7px; }
+    .ticker-sound { right: 0; bottom: 0; min-height: 27px; font-size: 8px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .rotate-hint svg { animation: none; }
+    .ticker-sound { transition: none; }
   }
 </style>
