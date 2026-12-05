@@ -3,18 +3,31 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteNavbar from "../components/SiteNavbar.astro";
 ---
 <BaseLayout
-  title="Navbar preview"
-  description="Private navigation component preview for Ananthreddy Hospitals."
+  title="Hero background & navbar preview"
+  description="Background and overlay navigation preview for Ananthreddy Hospitals."
   noIndex={true}
 >
-  <main class="navbar-review">
-    <SiteNavbar language="en" />
+  <main class="hero-stage">
+    <div class="hero-canvas" aria-label="Hospital homepage hero canvas">
+      <SiteNavbar language="en" />
+    </div>
   </main>
   <style>
-    .navbar-review {
+    .hero-stage {
       min-height: 100vh;
-      padding: 1px 0;
+      padding: 24px;
       background: var(--surface-mist);
+    }
+    .hero-canvas {
+      position: relative;
+      min-height: calc(100vh - 48px);
+      overflow: clip;
+      border-radius: 30px;
+      background: var(--surface-soft);
+    }
+    @media (max-width: 620px) {
+      .hero-stage { padding: 10px; }
+      .hero-canvas { min-height: calc(100vh - 20px); border-radius: 22px; }
     }
   </style>
 </BaseLayout>

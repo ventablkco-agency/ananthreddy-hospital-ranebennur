@@ -145,10 +145,13 @@ const menuItems = [
 
 <style>
   .site-header {
-    position: relative;
-    z-index: 30;
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    z-index: 100;
     width: min(calc(100% - 48px), 1440px);
-    margin: 24px auto 0;
+    margin: 0;
+    transform: translateX(-50%);
     color: var(--color-text);
     font-family: var(--font-body);
   }
@@ -295,7 +298,7 @@ const menuItems = [
     .brand-link { display: none; }
   }
   @media (max-width: 620px) {
-    .site-header { width: calc(100% - 24px); margin-top: 12px; }
+    .site-header { top: 12px; width: calc(100% - 24px); }
     .nav-shell { min-height: 68px; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; padding: 8px 9px 8px 12px; border-radius: 21px; }
     .brand-link { display: inline-flex; }
     .brand-logo { width: clamp(112px, 34vw, 148px); max-height: 36px; }
