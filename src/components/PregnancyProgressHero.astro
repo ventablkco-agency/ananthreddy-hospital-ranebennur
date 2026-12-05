@@ -1,0 +1,232 @@
+---
+interface Props {
+  imageSrc?: string;
+}
+const { imageSrc = "/images/hero/ananthreddy-maternity-hero.webp" } = Astro.props;
+const weeks = [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35];
+---
+<section class="pregnancy-hero" aria-labelledby="pregnancy-title">
+  <div class="hero-intro">
+    <span class="eyebrow"><span class="eyebrow-dot"></span> CARE THROUGH EVERY MILESTONE</span>
+    <p class="intro-note">A little more confidence, every week.</p>
+  </div>
+
+  <aside class="side-panel tips-panel" aria-label="Doctor's tips">
+    <div class="side-heading">
+      <span class="side-arrow" aria-hidden="true">‹</span>
+      <div><h2>Doc’s Tips</h2><p>for 3rd trimester</p></div>
+    </div>
+    <a class="tip-card" href="#pregnancy-guidance">
+      <span class="tip-image" aria-hidden="true">
+        <svg viewBox="0 0 180 150"><path d="M0 120c25-30 40-28 63-8s44 19 63-4 37-26 54-12v54H0z" fill="var(--surface-mist)"/><circle cx="91" cy="45" r="22" fill="var(--brand-cyan)" opacity=".18"/><path d="M91 68c-24 0-36 18-38 53h76c-2-35-14-53-38-53z" fill="var(--brand-navy)" opacity=".16"/><path d="M76 77c7 8 23 8 30 0M82 93c6 5 13 5 19 0" fill="none" stroke="var(--brand-teal)" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <span class="tip-copy"><small>VIDEO</small><strong>Pregnancy<br/>Gymnastics</strong><span class="play-button" aria-hidden="true">▶</span></span>
+    </a>
+    <a class="tip-link" href="#pregnancy-guidance"><span class="tip-link-icon">↗</span><span><strong>Gentle movement</strong><small>Simple guidance for your trimester</small></span></a>
+  </aside>
+
+  <div class="woman-stage">
+    <div class="woman-glow" aria-hidden="true"></div>
+    <img class="maternity-woman" src={imageSrc} alt="Illustrative portrait of a pregnant woman gently holding her baby bump" width="690" height="1100" loading="eager" fetchpriority="high" decoding="async" />
+    <div class="orbit orbit-back" aria-hidden="true"></div>
+    <div class="orbit-track" aria-hidden="true">
+      <svg class="orbit-svg" viewBox="0 0 620 250" role="presentation">
+        <defs>
+          <linearGradient id="orbit-fill" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="var(--surface-white)" stop-opacity=".12"/>
+            <stop offset=".48" stop-color="var(--brand-cyan)" stop-opacity=".13"/>
+            <stop offset="1" stop-color="var(--surface-white)" stop-opacity=".56"/>
+          </linearGradient>
+          <linearGradient id="orbit-stroke" x1="0" x2="1">
+            <stop offset="0" stop-color="var(--brand-cyan)" stop-opacity=".1"/>
+            <stop offset=".5" stop-color="var(--brand-navy)" stop-opacity=".32"/>
+            <stop offset="1" stop-color="var(--brand-cyan)" stop-opacity=".12"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="310" cy="125" rx="276" ry="74" fill="none" stroke="url(#orbit-stroke)" stroke-width="2"/>
+        <path d="M34 125a276 74 0 0 0 552 0v23a276 74 0 0 1-552 0z" fill="url(#orbit-fill)" stroke="rgb(255 255 255 / .7)" stroke-width="1.2"/>
+        <path d="M34 125a276 74 0 0 0 552 0" fill="none" stroke="rgb(255 255 255 / .88)" stroke-width="2"/>
+        {weeks.map((week, i) => {
+          const angle = Math.PI + (Math.PI * i) / (weeks.length - 1);
+          const x = 310 + 250 * Math.cos(angle);
+          const y = 125 + 62 * Math.sin(angle);
+          return <g transform={`translate(${x} ${y}) rotate(${(angle * 180) / Math.PI + 90})`}><path d="M0 -5v10" stroke="var(--brand-navy)" stroke-opacity=".32" stroke-width="1.4" stroke-linecap="round"/><text x="0" y="19" text-anchor="middle" font-size="10" fill="var(--text-secondary)" opacity=".72">{week}</text></g>;
+        })}
+      </svg>
+    </div>
+    <div class="week-marker" aria-label="32 weeks, illustrative example"><span class="week-marker__number">32</span><span class="week-marker__label">WEEK</span></div>
+    <div class="stage-caption"><span class="caption-line"></span><span>THIRD TRIMESTER</span><span class="caption-line"></span></div>
+    <h1 id="pregnancy-title">Pregnancy<br/>Progress</h1>
+    <div class="rotate-hint" aria-hidden="true">
+      <svg viewBox="0 0 48 58"><path d="M19 52c-2-5-4-9-7-13l-5-7c-2-3 2-6 5-3l7 7V9c0-5 7-5 7 0v17-7c0-4 7-4 7 0v8-5c0-4 7-4 7 0v13c0 10-6 17-16 17z" fill="none" stroke="var(--brand-navy)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Rotate to explore</span>
+    </div>
+  </div>
+
+  <aside class="side-panel analysis-panel" aria-label="Pregnancy analysis">
+    <div class="side-heading side-heading--right">
+      <div><h2>Analysis</h2><p>for 32 weeks</p></div>
+      <span class="side-arrow" aria-hidden="true">›</span>
+    </div>
+    <a class="analysis-card" href="#fetus-progress">
+      <span class="analysis-date">WEEK 32 · GROWTH</span>
+      <strong>Fetal growth<br/>overview</strong>
+      <svg viewBox="0 0 160 66" aria-hidden="true"><path d="M2 54C17 52 15 18 30 28s14 29 27 13 16-26 29-18 16 20 27 8 18-17 25-9 12 12 20 2" fill="none" stroke="var(--brand-teal)" stroke-width="2" stroke-linecap="round"/><path d="M2 54C17 52 15 18 30 28s14 29 27 13 16-26 29-18 16 20 27 8 18-17 25-9 12 12 20 2v30H2z" fill="var(--brand-cyan)" opacity=".08"/></svg>
+      <span class="card-foot"><span>Illustrative trend</span><span>↗</span></span>
+    </a>
+    <a class="analysis-card analysis-card--secondary" href="#fetus-progress">
+      <span class="analysis-date">THIS WEEK</span><strong>Baby’s development</strong><span class="mini-progress"><i></i></span><span class="card-foot"><span>Explore milestones</span><span>↗</span></span>
+    </a>
+  </aside>
+
+  <div class="bottom-panels">
+    <article class="info-card medicine-card" id="pregnancy-guidance">
+      <div class="info-card__top"><span>32 WEEK</span><span class="info-icon">✳</span></div>
+      <h2>Medicines</h2>
+      <p class="info-subtitle">Your care reminders</p>
+      <div class="medicine-times"><span><small>MORNING</small><b>Breakfast</b></span><span><small>AFTERNOON</small><b>Lunch</b></span><span><small>EVENING</small><b>Dinner</b></span></div>
+      <p class="disclaimer">Follow only the schedule prescribed by your doctor.</p>
+    </article>
+    <article class="info-card fetus-card" id="fetus-progress">
+      <div class="info-card__top"><span>3RD TRIMESTER</span><span class="info-icon">⌁</span></div>
+      <h2>Fetus Progress</h2>
+      <p class="info-subtitle">Illustrative 32-week snapshot</p>
+      <div class="metric-row"><div><small>SIZE</small><strong>~42 cm</strong></div><div><small>WEIGHT</small><strong>~1.7 kg</strong></div></div>
+      <p class="disclaimer">Typical estimates vary. Your clinician can interpret your scan results.</p>
+    </article>
+    <article class="info-card notes-card">
+      <div class="info-card__top"><span>32 WEEK</span><span class="info-icon">✎</span></div>
+      <h2>Doc’s Notes</h2>
+      <p class="info-subtitle">A note for your next visit</p>
+      <div class="note-preview"><span class="note-avatar">Dr</span><p>Bring your recent reports and note down any questions for your consultation.</p></div>
+      <a class="note-link" href="/contact/">Plan your visit <span>↗</span></a>
+    </article>
+  </div>
+</section>
+
+<style>
+  .pregnancy-hero {
+    --card-radius: 22px;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(170px, 1fr) minmax(340px, 1.55fr) minmax(170px, 1fr);
+    grid-template-rows: auto minmax(440px, 1fr) auto;
+    gap: 14px clamp(14px, 2vw, 28px);
+    width: min(100%, 1480px);
+    min-height: min(900px, calc(100svh - 150px));
+    margin: 0 auto;
+    padding: clamp(24px, 3vw, 46px);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+  }
+  .hero-intro { grid-column: 1 / -1; display:flex; align-items:center; justify-content:space-between; gap:18px; padding: 0 2px; }
+  .eyebrow { display:flex; align-items:center; gap:9px; color:var(--brand-teal); font-size:9px; font-weight:800; letter-spacing:.16em; }
+  .eyebrow-dot { width:7px; height:7px; border-radius:50%; background:var(--brand-cyan); box-shadow:0 0 0 4px color-mix(in srgb, var(--brand-cyan) 13%, transparent); }
+  .intro-note { margin:0; color:var(--text-secondary); font-size:12px; }
+  .side-panel { z-index:2; align-self:center; min-width:0; }
+  .tips-panel { grid-column:1; grid-row:2; }
+  .analysis-panel { grid-column:3; grid-row:2; }
+  .side-heading { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+  .side-heading--right { justify-content:space-between; }
+  .side-heading h2 { margin:0; font-family:var(--font-display); font-size:clamp(15px,1.3vw,19px); line-height:1.15; font-weight:700; letter-spacing:-.04em; }
+  .side-heading p { margin:3px 0 0; color:var(--text-secondary); font-size:10px; }
+  .side-arrow { display:grid; place-items:center; width:34px; height:34px; flex:0 0 34px; border-radius:50%; background:var(--brand-navy); color:white; font-size:25px; line-height:1; }
+  .tip-card,.analysis-card { display:block; overflow:hidden; border:1px solid color-mix(in srgb,var(--brand-navy) 6%,white); border-radius:var(--card-radius); background:color-mix(in srgb,var(--surface-white) 78%,transparent); box-shadow:0 12px 32px color-mix(in srgb,var(--brand-navy) 5%,transparent); text-decoration:none; }
+  .tip-image { display:block; height:110px; background:linear-gradient(145deg,var(--surface-mist),var(--surface-white)); }
+  .tip-image svg { width:100%; height:100%; }
+  .tip-copy { position:relative; display:flex; flex-direction:column; gap:5px; padding:13px 14px 16px; }
+  .tip-copy small,.analysis-date { color:var(--text-secondary); font-size:8px; letter-spacing:.1em; font-weight:700; }
+  .tip-copy strong { font-family:var(--font-display); font-size:13px; line-height:1.2; }
+  .play-button { position:absolute; right:13px; bottom:14px; display:grid; place-items:center; width:29px; height:29px; border-radius:50%; background:var(--surface-mist); color:var(--brand-navy); font-size:9px; }
+  .tip-link { display:flex; align-items:center; gap:10px; margin-top:11px; padding:11px; border-radius:15px; background:color-mix(in srgb,var(--surface-white) 72%,transparent); text-decoration:none; }
+  .tip-link-icon { display:grid; place-items:center; width:29px; height:29px; border-radius:50%; background:var(--surface-mist); color:var(--brand-teal); }
+  .tip-link strong,.tip-link small { display:block; }
+  .tip-link strong { font-size:10px; }
+  .tip-link small { margin-top:2px; color:var(--text-secondary); font-size:8px; }
+  .woman-stage { position:relative; z-index:1; grid-column:2; grid-row:2; min-width:0; min-height:440px; display:flex; align-items:center; justify-content:center; isolation:isolate; }
+  .woman-glow { position:absolute; z-index:-2; width:80%; aspect-ratio:1; top:12%; left:10%; border-radius:50%; background:radial-gradient(circle,color-mix(in srgb,var(--brand-cyan) 13%,white),transparent 68%); filter:blur(12px); }
+  .maternity-woman { position:absolute; z-index:1; bottom:-5%; left:50%; transform:translateX(-50%); height:112%; width:auto; max-width:none; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 18px 22px color-mix(in srgb,var(--brand-navy) 8%,transparent)); }
+  .orbit { position:absolute; z-index:0; left:50%; top:54%; width:95%; height:26%; border:1px solid color-mix(in srgb,var(--brand-cyan) 22%,white); border-radius:50%; transform:translate(-50%,-50%) rotate(-8deg); }
+  .orbit-back { top:51%; border-color:color-mix(in srgb,var(--brand-navy) 12%,white); background:linear-gradient(180deg,transparent 45%,color-mix(in srgb,var(--brand-cyan) 8%,transparent)); }
+  .orbit-track { position:absolute; z-index:3; left:50%; top:53%; width:110%; aspect-ratio:620 / 250; transform:translate(-50%,-50%) rotate(-7deg); transform-style:preserve-3d; animation:orbit-turn 36s linear infinite; pointer-events:none; }
+  .orbit-svg { width:100%; height:100%; overflow:visible; }
+  .week-marker { position:absolute; z-index:4; left:50%; top:65%; display:flex; flex-direction:column; align-items:center; justify-content:center; width:48px; height:48px; transform:translate(-50%,-50%); border-radius:50%; background:var(--brand-navy); color:white; box-shadow:0 5px 18px color-mix(in srgb,var(--brand-navy) 22%,transparent); }
+  .week-marker__number { font-family:var(--font-display); font-size:16px; font-weight:800; line-height:1; }
+  .week-marker__label { margin-top:3px; font-size:6px; letter-spacing:.12em; }
+  .stage-caption { position:absolute; z-index:4; top:77%; left:50%; display:flex; align-items:center; gap:8px; transform:translateX(-50%); color:var(--text-secondary); font-size:8px; letter-spacing:.15em; white-space:nowrap; }
+  .caption-line { width:18px; height:1px; background:var(--brand-cyan); opacity:.6; }
+  .woman-stage h1 { position:absolute; z-index:4; top:18%; left:55%; width:max-content; margin:0; font-family:var(--font-display); font-size:clamp(23px,2.3vw,34px); line-height:1.03; letter-spacing:-.065em; font-weight:750; text-align:left; }
+  .rotate-hint { position:absolute; z-index:5; left:50%; bottom:2%; display:flex; flex-direction:column; align-items:center; gap:1px; transform:translateX(-50%); color:var(--text-secondary); font-size:8px; white-space:nowrap; }
+  .rotate-hint svg { width:27px; height:33px; animation:hint-bob 2.2s ease-in-out infinite; }
+  .analysis-card { padding:14px; }
+  .analysis-card strong { display:block; margin-top:7px; font-family:var(--font-display); font-size:13px; line-height:1.25; }
+  .analysis-card svg { width:100%; margin-top:10px; }
+  .card-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; color:var(--text-secondary); font-size:8px; }
+  .analysis-card--secondary { margin-top:11px; }
+  .mini-progress { display:block; height:5px; margin:13px 0 10px; overflow:hidden; border-radius:99px; background:var(--surface-mist); }
+  .mini-progress i { display:block; width:72%; height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--brand-navy),var(--brand-cyan)); }
+  .bottom-panels { z-index:2; grid-column:1 / -1; grid-row:3; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; align-items:stretch; }
+  .info-card { min-width:0; padding:17px 18px 14px; border:1px solid color-mix(in srgb,var(--brand-navy) 5%,white); border-radius:20px; background:color-mix(in srgb,var(--surface-white) 76%,transparent); box-shadow:0 12px 30px color-mix(in srgb,var(--brand-navy) 4%,transparent); }
+  .info-card__top { display:flex; align-items:center; justify-content:space-between; color:var(--text-secondary); font-size:8px; letter-spacing:.1em; font-weight:700; }
+  .info-icon { color:var(--brand-teal); font-size:16px; }
+  .info-card h2 { margin:4px 0 0; font-family:var(--font-display); font-size:clamp(14px,1.3vw,18px); line-height:1.2; letter-spacing:-.04em; }
+  .info-subtitle { margin:3px 0 12px; color:var(--text-secondary); font-size:9px; }
+  .medicine-times { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; padding-top:10px; border-top:1px dashed color-mix(in srgb,var(--brand-navy) 17%,white); }
+  .medicine-times span { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .medicine-times small,.metric-row small { color:var(--text-secondary); font-size:7px; letter-spacing:.08em; }
+  .medicine-times b { font-size:9px; font-weight:600; }
+  .metric-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .metric-row div { display:flex; flex-direction:column; gap:3px; padding:10px; border-radius:12px; background:var(--surface-mist); }
+  .metric-row strong { font-family:var(--font-display); font-size:17px; letter-spacing:-.04em; }
+  .disclaimer { margin:10px 0 0; color:var(--text-secondary); font-size:8px; line-height:1.4; }
+  .note-preview { display:flex; align-items:flex-start; gap:9px; padding:10px; border-radius:13px; background:var(--surface-mist); }
+  .note-avatar { display:grid; place-items:center; width:26px; height:26px; flex:0 0 26px; border-radius:50%; background:var(--brand-navy); color:white; font-family:var(--font-display); font-size:9px; font-weight:800; }
+  .note-preview p { margin:0; font-size:9px; line-height:1.4; }
+  .note-link { display:flex; justify-content:space-between; margin-top:9px; color:var(--brand-teal); font-size:9px; font-weight:700; text-decoration:none; }
+  @keyframes orbit-turn { from { transform:translate(-50%,-50%) rotate(-7deg) rotateZ(0deg); } to { transform:translate(-50%,-50%) rotate(-7deg) rotateZ(360deg); } }
+  @keyframes hint-bob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
+  @media (max-width:1050px) {
+    .pregnancy-hero { grid-template-columns:minmax(145px,.8fr) minmax(300px,1.5fr) minmax(145px,.8fr); padding:24px; }
+    .maternity-woman { height:103%; }
+    .orbit-track { width:120%; }
+  }
+  @media (max-width:760px) {
+    .pregnancy-hero { grid-template-columns:1fr 1fr; grid-template-rows:auto minmax(440px,auto) auto auto; gap:16px 12px; padding:22px 15px 18px; min-height:0; }
+    .hero-intro { grid-column:1 / -1; align-items:flex-start; flex-direction:column; gap:4px; }
+    .woman-stage { grid-column:1 / -1; grid-row:2; min-height:470px; }
+    .maternity-woman { height:112%; bottom:-3%; }
+    .woman-stage h1 { top:9%; left:56%; font-size:clamp(25px,6vw,34px); }
+    .orbit-track { top:56%; width:min(112%,620px); }
+    .orbit { top:56%; }
+    .week-marker { top:67%; }
+    .stage-caption { top:78%; }
+    .rotate-hint { bottom:0; }
+    .tips-panel { grid-column:1; grid-row:3; }
+    .analysis-panel { grid-column:2; grid-row:3; }
+    .bottom-panels { grid-column:1 / -1; grid-row:4; grid-template-columns:1fr; }
+    .tip-image { height:85px; }
+    .side-heading { gap:7px; margin-bottom:10px; }
+    .side-arrow { width:28px; height:28px; flex-basis:28px; }
+    .side-heading h2 { font-size:14px; }
+    .side-heading p { font-size:9px; }
+    .tip-copy { padding:10px; }
+    .tip-copy strong,.analysis-card strong { font-size:11px; }
+    .analysis-card { padding:11px; }
+    .analysis-card svg { margin-top:5px; }
+    .tip-link { display:none; }
+    .info-card { padding:17px; }
+    .info-card h2 { font-size:17px; }
+  }
+  @media (max-width:420px) {
+    .pregnancy-hero { padding-inline:11px; }
+    .woman-stage { min-height:420px; }
+    .maternity-woman { height:106%; }
+    .woman-stage h1 { left:54%; top:10%; font-size:24px; }
+    .orbit-track { width:125%; }
+    .week-marker { top:66%; }
+    .stage-caption { top:77%; }
+    .rotate-hint { font-size:7px; }
+    .analysis-card--secondary { display:none; }
+  }
+  @media (prefers-reduced-motion:reduce) { .orbit-track,.rotate-hint svg { animation:none; } }
+</style>
