@@ -41,22 +41,20 @@ jobs:
         run: npm run build
 
   browser-sandbox-compat:
-    name: Browser sandbox compatibility (Node 22.22.3)
+    name: Secondary production build verification (supported Node)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Set up StackBlitz-compatible Node.js
+      - name: Set up supported Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: 22.22.3
+          node-version: 22.23.4
           cache: npm
 
-      - name: Install dependencies without strict engine rejection
+      - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
-        env:
-          npm_config_engine_strict: "false"
 
       - name: Verify Astro checks and production build
         run: npm run check:all
