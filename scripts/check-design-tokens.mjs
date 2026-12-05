@@ -51,6 +51,15 @@ function isApprovedToken(value, allowedTokens) {
   return Boolean(match && allowedTokens.has(match[1]));
 }
 
+function isApprovedTokenExpression(value, allowedTokens) {
+  const references = [...value.matchAll(/var\((--[a-z-]+)\)/g)].map((match) => match[1]);
+  if (references.length === 0 || references.some((token) => !allowedTokens.has(token))) return false;
+  const withoutTokens = value.replace(/var\(--[a-z-]+\)/g, "");
+  if (/#[0-9a-fA-F]{3,8}|(?:rgb|rgba|hsl|hsla)\s*\(/i.test(withoutTokens)) return false;
+  if (/\b(?:white|black|red|blue|green|yellow|orange|purple|pink|gray|grey|silver|maroon|navy|teal|aqua|fuchsia|lime|olive)\b/i.test(withoutTokens)) return false;
+  return true;
+}
+
 const files = [...new Set(scanRoots.flatMap((dir) => walk(path.join(root, dir))))];
 const rawColourPattern = /#[0-9a-fA-F]{3,8}|(?:rgb|rgba|hsl|hsla)[ \t]*\(/g;
 const fontFamilyPattern = /font-family[ \t]*:[ \t]*([^;}]+)/gi;
@@ -79,7 +88,7 @@ for (const file of files) {
   for (const match of source.matchAll(colourPropertyPattern)) {
     const value = match[1].trim();
     if (safeCssValues.has(value.toLowerCase())) continue;
-    if (isApprovedToken(value, allowedColourTokens)) continue;
+    if (isApprovedToken(value, allowedColourTokens) || isApprovedTokenExpression(value, allowedColourTokens)) continue;
     if (/^var\(--[a-z-]+\)$/.test(value)) {
       errors.push(relative + ': unapproved colour token "' + value + '"');
       continue;
