@@ -507,6 +507,7 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
     white-space: nowrap;
     pointer-events: none;
   }
+  .rotate-hint .ticker-sound { pointer-events: auto; }
   .rotate-hint svg { width: 25px; height: 31px; animation: hand-nudge 2s ease-in-out infinite; }
   @keyframes hand-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
 
@@ -540,13 +541,11 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
     .hero-stage { height: 690px; min-height: 0; }
     .pregnancy-hero h1 { top: 5%; left: 57%; font-size: clamp(26px, 6vw, 36px); }
     .maternity-woman { height: 84%; max-width: 96vw; }
-    .week-ticker { top: calc(50% - 94px); width: min(720px, 96vw); margin-left: max(-360px, -48vw); }
+    .week-ticker { top: calc(59% - 94px); width: min(720px, 96vw); margin-left: max(-360px, -48vw); transform: rotate(-6deg) scaleY(1.08); }
     .ticker-week { font-size: 8px; }
     .active-week { top: 76.5%; width: 54px; }
-    .trimester-label { top: 68%; font-size: 7px; }
-    .week-caption { top: 96%; font-size: 9px; }
+    .trimester-label { top: 58%; font-size: 7px; }
     .rotate-hint { bottom: 0; }
-    .ticker-sound { right: 1%; bottom: 1%; }
   }
 
   @media (max-width: 420px) {
@@ -554,11 +553,10 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
     .hero-stage { height: 650px; }
     .pregnancy-hero h1 { top: 4%; left: 55%; font-size: 25px; }
     .maternity-woman { height: 78%; max-width: 112vw; }
-    .week-ticker { top: calc(50% - 14.75vw); width: 112vw; margin-left: -56vw; }
+    .week-ticker { top: calc(59% - 14.75vw); width: 112vw; margin-left: -56vw; transform: rotate(-6deg) scaleY(1.08); }
     .ticker-week { width: 24px; font-size: 7px; }
     .active-week { top: 76.5%; width: 48px; }
-    .trimester-label { top: 68%; font-size: 6px; letter-spacing: .12em; }
-    .week-caption { top: 96%; font-size: 8px; }
+    .trimester-label { top: 58%; font-size: 6px; letter-spacing: .12em; }
     .rotate-hint { font-size: 7px; }
     .ticker-sound { right: 0; bottom: 0; min-height: 27px; font-size: 8px; }
   }
