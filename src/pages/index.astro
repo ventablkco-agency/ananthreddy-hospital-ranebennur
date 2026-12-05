@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteNavbar from "../components/SiteNavbar.astro";
+import PregnancyProgressHero from "../components/PregnancyProgressHero.astro";
+---
+<BaseLayout
+  title="Ananthreddy Hospitals"
+  description="Ananthreddy Hospitals, Ranebennur, Karnataka."
+  noIndex={true}
+>
+  <SiteNavbar language="en" />
+  <main class="hero-page">
+    <PregnancyProgressHero />
+  </main>
+  <style>
+    .hero-page {
+      min-height: 100svh;
+      overflow: clip;
+      background:
+        radial-gradient(ellipse at 50% 42%, color-mix(in srgb, var(--surface-white) 82%, transparent) 0%, transparent 58%),
+        linear-gradient(145deg, var(--surface-mist) 0%, color-mix(in srgb, var(--brand-cyan) 5%, var(--surface-mist)) 52%, var(--surface-mist) 100%);
+    }
+  </style>
+</BaseLayout>

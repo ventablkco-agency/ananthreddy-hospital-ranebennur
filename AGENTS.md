@@ -1,4 +1,4 @@
-# Project instructions — Ananthreddy Hospital
+# Project instructions — Ananthreddy Hospitals
 
 ## Always read first
 1. `README.md`
@@ -6,17 +6,19 @@
 3. `docs/hospital-facts.md`
 4. `docs/content-inventory.md`
 5. `docs/seo-plan.md`
-6. The shared Ventablk agency standards in `ventablk-agency-os` when available.
+6. `docs/ARCHITECTURE.md` and `docs/BUILD_READINESS.md`
+7. The shared Ventablk agency standards in `ventablk-agency-os` when available.
 
 ## Shared skill source
 The canonical shared workflows live in https://github.com/ventablkco-agency/ventablk-agency-os/tree/main/.agents/skills. For this project, load the relevant `SKILL.md` files explicitly when working in ordinary ChatGPT chat; do not assume the repo URL alone makes them available.
 
 ## Project status
-This is a pre-sales website concept, not an approved official hospital website. The hospital's official information, brand assets, clinical claims, doctors, services, contacts and imagery are not yet verified. Keep placeholders explicit and conspicuous.
+This is a pre-sales website concept, not an approved official hospital website. The English display name Ananthreddy Hospitals is confirmed by the agency owner. Legal entity details, clinical claims, doctors, services, contact details, hospital photography and management brand sign-off remain pending. Keep placeholders explicit and conspicuous.
 
 ## Engineering defaults
-- Preferred stack for this content-led site: Astro + TypeScript + Tailwind CSS.
-- Prefer semantic HTML and server/static-rendered content; add client JavaScript only for a clear interaction requirement.
+- Astro static output + TypeScript + Tailwind CSS v4.
+- Use Node.js 22.23.4 or newer and npm 10 or newer.
+- Prefer semantic HTML and static-rendered content; add client JavaScript only for a clear interaction requirement.
 - Use strict TypeScript, reusable components, design tokens and small dependencies.
 - Do not introduce React, animation libraries, databases, CMSs or form backends without a requirement and recorded decision.
 - Mobile-first for Indian visitors and average mobile networks.
@@ -26,12 +28,13 @@ This is a pre-sales website concept, not an approved official hospital website. 
 ## Mandatory brand-token enforcement
 - The only permitted colour palette is the eight values in `design-system/brand-tokens.css`; no extra colours, arbitrary hex/RGB/HSL/named colours, gradients or opacity-derived colour treatments.
 - The only permitted font families are English display Manrope, English body Source Sans 3, Kannada display Anek Kannada and Kannada body Noto Sans Kannada. Do not introduce a fifth font.
-- Import `design-system/brand-tokens.css` once in the global stylesheet and consume only its CSS variables/semantic aliases throughout the site.
+- Import `design-system/brand-tokens.css` once through `src/styles/global.css` and consume only its CSS variables/semantic aliases throughout the site.
+- Tailwind's default colour and font palettes are reset; use only the custom hospital token utilities.
 - Apply `lang="en"` or `lang="kn"` to language-specific content blocks so language-aware font tokens resolve correctly. English and Kannada must have equal hierarchy and prominence.
-- Run `node scripts/check-design-tokens.mjs` before every commit. Add the same check to CI when workflows are introduced. Any exception requires explicit owner approval and a documented update to the canonical tokens first.
+- Run `npm run check:tokens` before every commit. CI runs the token guard and Astro diagnostics. Any exception requires explicit owner approval and a documented update to canonical tokens first.
 
 ## Visual quality
-- Follow `DESIGN.md`; do not apply a generic template or reproduce a previous client’s visual identity.
+- Follow `DESIGN.md`; do not apply a generic template or reproduce a previous client's visual identity.
 - Design a coherent system: type roles, spacing, colour, grid, image treatment, interaction states and responsive behavior.
 - No generic AI visual tropes, gratuitous gradients, excessive glassmorphism, emoji icons, repeated identical card grids, decorative blobs or animation used to compensate for weak composition.
 - Use authentic client imagery when approved. Clearly label temporary illustrative assets.
@@ -55,5 +58,6 @@ This is a pre-sales website concept, not an approved official hospital website. 
 ## Git and delivery
 - Keep `main` stable; work on a descriptive feature branch and use reviewable commits/PRs.
 - Never deploy to a live hospital domain or merge production changes without explicit approval.
-- Run relevant checks and inspect the actual responsive preview before declaring completion.
+- Run `npm run check:all` and inspect the actual responsive preview before declaring completion.
+- The concept defaults to `noindex, nofollow` until production approval and a canonical domain are configured.
 - Report exactly what was tested, what failed, and what remains unverified.
