@@ -39,10 +39,10 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
               class="ticker-band"
               fill="url(#ticker-glass-back)"
               fill-rule="evenodd"
-              d="M30 100 A350 72 0 1 0 730 100 A350 72 0 1 0 30 100 Z M70 100 A310 34 0 1 1 690 100 A310 34 0 1 1 70 100 Z"
+              d="M30 100 A350 72 0 1 0 730 100 A350 72 0 1 0 30 100 Z M94 100 A286 20 0 1 1 666 100 A286 20 0 1 1 94 100 Z"
             />
             <ellipse cx="380" cy="100" rx="350" ry="72" fill="none" stroke="var(--brand-cyan)" stroke-opacity=".58" stroke-width="2" />
-            <ellipse cx="380" cy="100" rx="310" ry="34" fill="none" stroke="var(--surface-white)" stroke-opacity=".68" stroke-width="1.5" />
+            <ellipse cx="380" cy="100" rx="286" ry="20" fill="none" stroke="var(--surface-white)" stroke-opacity=".68" stroke-width="1.5" />
             <path d="M31 100 C128 48 245 28 380 28 C515 28 632 48 729 100" fill="none" stroke="var(--surface-white)" stroke-opacity=".78" stroke-width="2" />
           </svg>
           <div class="ticker-labels" data-ticker-labels-back>
@@ -67,10 +67,10 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
               class="ticker-band"
               fill="url(#ticker-glass-front)"
               fill-rule="evenodd"
-              d="M30 100 A350 72 0 1 0 730 100 A350 72 0 1 0 30 100 Z M70 100 A310 34 0 1 1 690 100 A310 34 0 1 1 70 100 Z"
+              d="M30 100 A350 72 0 1 0 730 100 A350 72 0 1 0 30 100 Z M94 100 A286 20 0 1 1 666 100 A286 20 0 1 1 94 100 Z"
             />
             <ellipse cx="380" cy="100" rx="350" ry="72" fill="none" stroke="var(--brand-cyan)" stroke-opacity=".68" stroke-width="2" />
-            <ellipse cx="380" cy="100" rx="310" ry="34" fill="none" stroke="var(--surface-white)" stroke-opacity=".88" stroke-width="1.7" />
+            <ellipse cx="380" cy="100" rx="286" ry="20" fill="none" stroke="var(--surface-white)" stroke-opacity=".88" stroke-width="1.7" />
             <path d="M31 100 C128 152 245 172 380 172 C515 172 632 152 729 100" fill="none" stroke="var(--surface-white)" stroke-opacity=".9" stroke-width="2" />
           </svg>
           <div class="ticker-labels" data-ticker-labels-front>
@@ -88,7 +88,6 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
         </div>
 
         <div class="trimester-label" data-trimester-label aria-live="polite">THIRD TRIMESTER</div>
-        <p class="week-caption" data-week-caption aria-live="polite">32 weeks · Pregnancy progress</p>
 
         <input
           class="week-range"
@@ -108,16 +107,7 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
           <path d="M19 52c-2-5-4-9-7-13l-5-7c-2-3 2-6 5-3l7 7V9c0-5 7-5 7 0v17-7c0-4 7-4 7 0v8-5c0-4 7-4 7 0v13c0 10-6 17-16 17z" fill="none" stroke="var(--brand-navy)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
         <span>Drag left or right to explore</span>
-      </div>
-
-      <button
-        class="ticker-sound"
-        type="button"
-        data-sound-toggle
-        aria-pressed="false"
-        aria-label="Enable dial sound"
-        title="Enable dial sound"
-      >
+        <button class="ticker-sound" type="button" data-sound-toggle aria-pressed="false" aria-label="Enable dial sound" title="Enable dial sound">
         <svg class="sound-icon sound-icon--off" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 10v4h4l5 4V6l-5 4H4Z" />
           <path d="m17 9 5 6m0-6-5 6" />
@@ -126,8 +116,8 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
           <path d="M4 10v4h4l5 4V6l-5 4H4Z" />
           <path d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12" />
         </svg>
-        <span data-sound-label>Sound off</span>
       </button>
+      </div>
     </div>
   </div>
 </section>
@@ -140,15 +130,13 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
     const range = ticker.querySelector<HTMLInputElement>("[data-week-range]");
     const output = ticker.querySelector<HTMLElement>("[data-active-week]");
     const trimesterOutput = ticker.querySelector<HTMLElement>("[data-trimester-label]");
-    const caption = ticker.querySelector<HTMLElement>("[data-week-caption]");
     const soundToggle = ticker.querySelector<HTMLButtonElement>("[data-sound-toggle]");
-    const soundLabel = ticker.querySelector<HTMLElement>("[data-sound-label]");
     const markerSets = [
       ticker.querySelectorAll<HTMLElement>("[data-ticker-labels-back] [data-week-marker]"),
       ticker.querySelectorAll<HTMLElement>("[data-ticker-labels-front] [data-week-marker]")
     ];
 
-    if (!range || !output || !trimesterOutput || !caption || !soundToggle || !soundLabel) return;
+    if (!range || !output || !trimesterOutput || !soundToggle) return;
 
     const MIN_WEEK = 1;
     const MAX_WEEK = 40;
@@ -208,7 +196,6 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
       output.textContent = String(currentWeek);
       const trimester = trimesterFor(currentWeek);
       trimesterOutput.textContent = trimester;
-      caption.textContent = currentWeek + " weeks · Pregnancy progress";
       range.setAttribute("aria-valuetext", "Week " + currentWeek + ", " + trimester.toLowerCase());
       range.setAttribute("aria-valuenow", String(currentWeek));
       ticker.dataset.week = String(currentWeek);
@@ -268,7 +255,6 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
       const AudioContextConstructor = window.AudioContext ||
         (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!AudioContextConstructor) {
-        soundLabel.textContent = "Sound unavailable";
         soundToggle.setAttribute("aria-label", "Sound unavailable in this browser");
         return;
       }
@@ -280,13 +266,11 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
         soundToggle.setAttribute("aria-pressed", "true");
         soundToggle.setAttribute("aria-label", "Mute dial sound");
         soundToggle.title = "Mute dial sound";
-        soundLabel.textContent = "Sound on";
       } else {
         soundEnabled = false;
         soundToggle.setAttribute("aria-pressed", "false");
         soundToggle.setAttribute("aria-label", "Enable dial sound");
         soundToggle.title = "Enable dial sound";
-        soundLabel.textContent = "Sound off";
       }
     });
 
@@ -374,10 +358,12 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
     position: absolute;
     z-index: auto;
     left: 50%;
-    top: calc(50% - 100px);
+    top: calc(59% - 100px);
     width: min(780px, 76vw);
     aspect-ratio: 760 / 200;
     margin-left: max(-390px, -38vw);
+    transform: rotate(-6deg) scaleY(1.08);
+    transform-origin: 50% 50%;
     cursor: grab;
     touch-action: pan-y;
     user-select: none;
@@ -476,25 +462,12 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
     position: absolute;
     z-index: 4;
     left: 50%;
-    top: 68%;
+    top: 58%;
     transform: translate(-50%, -50%);
     color: var(--brand-teal);
     font-size: 8px;
     font-weight: 750;
     letter-spacing: .16em;
-    white-space: nowrap;
-    pointer-events: none;
-  }
-  .week-caption {
-    position: absolute;
-    z-index: 4;
-    left: 50%;
-    top: 96%;
-    margin: 0;
-    transform: translate(-50%, -50%);
-    color: var(--text-secondary);
-    font-size: 10px;
-    font-weight: 600;
     white-space: nowrap;
     pointer-events: none;
   }
@@ -538,30 +511,26 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
   @keyframes hand-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
 
   .ticker-sound {
-    position: absolute;
-    z-index: 6;
-    right: 3%;
-    bottom: 2%;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 30px;
-    padding: 5px 9px;
-    border: 1px solid var(--surface-mist);
-    border-radius: 999px;
-    background: var(--surface-white);
+    display: inline-grid;
+    place-items: center;
+    width: 23px;
+    height: 23px;
+    margin-top: 5px;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, var(--brand-navy) 18%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--surface-white) 52%, transparent);
     color: var(--text-secondary);
-    font-size: 9px;
-    font-weight: 650;
     cursor: pointer;
-    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+    opacity: .68;
+    transition: opacity 160ms ease, color 160ms ease, background-color 160ms ease;
   }
   .ticker-sound:hover, .ticker-sound[aria-pressed="true"] {
-    border-color: var(--brand-cyan);
+    opacity: 1;
     color: var(--brand-navy);
-    background: var(--surface-soft);
+    background: var(--surface-white);
   }
-  .sound-icon { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .sound-icon { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .sound-icon--on { display: none; }
   .ticker-sound[aria-pressed="true"] .sound-icon--off { display: none; }
   .ticker-sound[aria-pressed="true"] .sound-icon--on { display: block; }
