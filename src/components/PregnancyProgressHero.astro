@@ -156,6 +156,7 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
     let currentWeek = Number(range.value);
     let startX = 0;
     let startWeek = currentWeek;
+    let pixelsPerWeek = 20;
     let dragging = false;
     let soundEnabled = false;
     let audioContext: AudioContext | null = null;
@@ -222,13 +223,13 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
       dragging = true;
       startX = event.clientX;
       startWeek = currentWeek;
+      pixelsPerWeek = Math.max(12, ticker.getBoundingClientRect().width / MAX_WEEK);
       ticker.classList.add("is-dragging");
       ticker.setPointerCapture(event.pointerId);
     });
 
     ticker.addEventListener("pointermove", (event) => {
       if (!dragging) return;
-      const pixelsPerWeek = Math.max(12, ticker.getBoundingClientRect().width / MAX_WEEK);
       // Dragging left advances the dial; dragging right moves it backwards.
       render(startWeek + Math.round((startX - event.clientX) / pixelsPerWeek));
     });
@@ -237,10 +238,14 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
       if (!dragging) return;
       dragging = false;
       ticker.classList.remove("is-dragging");
-      playTick(true);
+      if (currentWeek !== startWeek) playTick(true);
     };
     ticker.addEventListener("pointerup", stopDragging);
-    ticker.addEventListener("pointercancel", stopDragging);
+    ticker.addEventListener("pointercancel", () => {
+      if (!dragging) return;
+      dragging = false;
+      ticker.classList.remove("is-dragging");
+    });
     ticker.addEventListener("lostpointercapture", stopDragging);
 
     range.addEventListener("keydown", (event) => {
