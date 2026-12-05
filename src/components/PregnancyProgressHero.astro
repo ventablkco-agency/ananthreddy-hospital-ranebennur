@@ -369,7 +369,7 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
     position: absolute;
     z-index: auto;
     left: 50%;
-    top: 55%;
+    top: calc(50% - min(154px, 15vw));
     width: min(780px, 76vw);
     aspect-ratio: 760 / 300;
     margin-left: max(-390px, -38vw);
@@ -415,6 +415,7 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
     align-items: center;
     justify-content: center;
     transform: translate(-50%, -50%);
+    transition: left 120ms ease, top 120ms ease;
     color: var(--brand-navy);
     font-size: 9px;
     font-weight: 650;
@@ -437,6 +438,7 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
     font-weight: 700;
   }
   .ticker-week.is-current b { opacity: 0; }
+  .week-ticker.is-dragging .ticker-week { transition: none; }
 
   .active-week {
     position: absolute;
@@ -563,7 +565,7 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
     .hero-stage { height: 690px; min-height: 0; }
     .pregnancy-hero h1 { top: 5%; left: 57%; font-size: clamp(26px, 6vw, 36px); }
     .maternity-woman { height: 84%; max-width: 96vw; }
-    .week-ticker { top: 56%; width: min(720px, 96vw); margin-left: max(-360px, -48vw); }
+    .week-ticker { top: calc(50% - min(142px, 18.95vw)); width: min(720px, 96vw); margin-left: max(-360px, -48vw); }
     .ticker-week { font-size: 8px; }
     .active-week { top: 87%; width: 54px; }
     .trimester-label { top: 73%; font-size: 7px; }
@@ -577,7 +579,7 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
     .hero-stage { height: 650px; }
     .pregnancy-hero h1 { top: 4%; left: 55%; font-size: 25px; }
     .maternity-woman { height: 78%; max-width: 112vw; }
-    .week-ticker { top: 56%; width: 112vw; margin-left: -56vw; }
+    .week-ticker { top: calc(50% - 22.1vw); width: 112vw; margin-left: -56vw; }
     .ticker-week { width: 24px; font-size: 7px; }
     .active-week { top: 87%; width: 48px; }
     .trimester-label { top: 73%; font-size: 6px; letter-spacing: .12em; }
