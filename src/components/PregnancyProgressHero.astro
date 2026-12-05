@@ -42,7 +42,7 @@ const weeks = Array.from({ length: 17 }, (_, index) => index + 24);
       </div>
       <div class="ticker-labels" data-ticker-labels aria-hidden="true">
         {weeks.map((week, index) => (
-          <span class="ticker-week" style={`--index:${index};--count:${weeks.length}`}>{week}</span>
+          <span class="ticker-week" style={`left:${50 + 45 * Math.cos((Math.PI * 20 / 180) + (Math.PI * 140 / 180) * index / (weeks.length - 1))}%;top:${50 + 29 * Math.sin((Math.PI * 20 / 180) + (Math.PI * 140 / 180) * index / (weeks.length - 1))}%`}>{week}</span>
         ))}
       </div>
       <div class="active-week" aria-live="polite">
