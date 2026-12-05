@@ -40,6 +40,17 @@ jobs:
       - name: Build static site
         run: npm run build
 
+      - name: Create clean source ZIP
+        run: git archive --format=zip --output=ananthreddy-hospital-source.zip HEAD
+
+      - name: Upload source ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: ananthreddy-hospital-source
+          path: ananthreddy-hospital-source.zip
+          if-no-files-found: error
+          retention-days: 7
+
   browser-sandbox-compat:
     name: Secondary production build verification (supported Node)
     runs-on: ubuntu-latest
