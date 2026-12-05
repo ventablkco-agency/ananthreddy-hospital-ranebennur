@@ -39,10 +39,10 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
               class="ticker-band"
               fill="url(#ticker-glass-back)"
               fill-rule="evenodd"
-              d="M30 150 A350 112 0 1 0 730 150 A350 112 0 1 0 30 150 Z M56 150 A324 78 0 1 1 704 150 A324 78 0 1 1 56 150 Z"
+              d="M30 150 A350 112 0 1 0 730 150 A350 112 0 1 0 30 150 Z M80 150 A300 67 0 1 1 680 150 A300 67 0 1 1 80 150 Z"
             />
             <ellipse cx="380" cy="150" rx="350" ry="112" fill="none" stroke="var(--brand-cyan)" stroke-opacity=".58" stroke-width="2" />
-            <ellipse cx="380" cy="150" rx="324" ry="78" fill="none" stroke="var(--surface-white)" stroke-opacity=".68" stroke-width="1.5" />
+            <ellipse cx="380" cy="150" rx="300" ry="67" fill="none" stroke="var(--surface-white)" stroke-opacity=".68" stroke-width="1.5" />
             <path d="M31 150 C128 73 245 42 380 38 C515 42 632 73 729 150" fill="none" stroke="var(--surface-white)" stroke-opacity=".78" stroke-width="2" />
           </svg>
           <div class="ticker-labels" data-ticker-labels-back>
@@ -67,10 +67,10 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
               class="ticker-band"
               fill="url(#ticker-glass-front)"
               fill-rule="evenodd"
-              d="M30 150 A350 112 0 1 0 730 150 A350 112 0 1 0 30 150 Z M56 150 A324 78 0 1 1 704 150 A324 78 0 1 1 56 150 Z"
+              d="M30 150 A350 112 0 1 0 730 150 A350 112 0 1 0 30 150 Z M80 150 A300 67 0 1 1 680 150 A300 67 0 1 1 80 150 Z"
             />
             <ellipse cx="380" cy="150" rx="350" ry="112" fill="none" stroke="var(--brand-cyan)" stroke-opacity=".68" stroke-width="2" />
-            <ellipse cx="380" cy="150" rx="324" ry="78" fill="none" stroke="var(--surface-white)" stroke-opacity=".88" stroke-width="1.7" />
+            <ellipse cx="380" cy="150" rx="300" ry="67" fill="none" stroke="var(--surface-white)" stroke-opacity=".88" stroke-width="1.7" />
             <path d="M31 150 C128 227 245 258 380 262 C515 258 632 227 729 150" fill="none" stroke="var(--surface-white)" stroke-opacity=".9" stroke-width="2" />
           </svg>
           <div class="ticker-labels" data-ticker-labels-front>
@@ -189,8 +189,8 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
           const markerWeek = Number(marker.dataset.weekMarker);
           // The selected week is always brought to the front-most point of the fixed ellipse.
           const angle = Math.PI / 2 + ((markerWeek - week) / MAX_WEEK) * TAU;
-          const x = 50 + 46.05 * Math.cos(angle);
-          const y = 50 + 37.33 * Math.sin(angle);
+          const x = 50 + 42.76 * Math.cos(angle);
+          const y = 50 + 32 * Math.sin(angle);
           marker.style.left = x + "%";
           marker.style.top = y + "%";
           marker.classList.toggle("is-current", markerWeek === week);
@@ -449,7 +449,7 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
     position: absolute;
     z-index: 4;
     left: 50%;
-    top: 87%;
+    top: 82%;
     display: flex;
     width: clamp(54px, 5vw, 68px);
     aspect-ratio: 1;
@@ -475,7 +475,7 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
     position: absolute;
     z-index: 4;
     left: 50%;
-    top: 73%;
+    top: 72%;
     transform: translate(-50%, -50%);
     color: var(--brand-teal);
     font-size: 8px;
@@ -488,7 +488,7 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
     position: absolute;
     z-index: 4;
     left: 50%;
-    top: 99%;
+    top: 94%;
     margin: 0;
     transform: translate(-50%, -50%);
     color: var(--text-secondary);
@@ -572,9 +572,9 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
     .maternity-woman { height: 84%; max-width: 96vw; }
     .week-ticker { top: calc(50% - min(142px, 18.95vw)); width: min(720px, 96vw); margin-left: max(-360px, -48vw); }
     .ticker-week { font-size: 8px; }
-    .active-week { top: 87%; width: 54px; }
-    .trimester-label { top: 73%; font-size: 7px; }
-    .week-caption { top: 99%; font-size: 9px; }
+    .active-week { top: 82%; width: 54px; }
+    .trimester-label { top: 72%; font-size: 7px; }
+    .week-caption { top: 94%; font-size: 9px; }
     .rotate-hint { bottom: 0; }
     .ticker-sound { right: 1%; bottom: 1%; }
   }
@@ -586,9 +586,9 @@ const weeks = Array.from({ length: 40 }, (_, index) => index + 1);
     .maternity-woman { height: 78%; max-width: 112vw; }
     .week-ticker { top: calc(50% - 22.1vw); width: 112vw; margin-left: -56vw; }
     .ticker-week { width: 24px; font-size: 7px; }
-    .active-week { top: 87%; width: 48px; }
-    .trimester-label { top: 73%; font-size: 6px; letter-spacing: .12em; }
-    .week-caption { top: 99%; font-size: 8px; }
+    .active-week { top: 82%; width: 48px; }
+    .trimester-label { top: 72%; font-size: 6px; letter-spacing: .12em; }
+    .week-caption { top: 94%; font-size: 8px; }
     .rotate-hint { font-size: 7px; }
     .ticker-sound { right: 0; bottom: 0; min-height: 27px; font-size: 8px; }
   }
