@@ -44,8 +44,8 @@ const weeks = [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35];
           </linearGradient>
         </defs>
         <ellipse cx="310" cy="125" rx="276" ry="74" fill="none" stroke="url(#orbit-stroke)" stroke-width="2"/>
-        <path d="M34 125a276 74 0 0 0 552 0v23a276 74 0 0 1-552 0z" fill="url(#orbit-fill)" stroke="rgb(255 255 255 / .7)" stroke-width="1.2"/>
-        <path d="M34 125a276 74 0 0 0 552 0" fill="none" stroke="rgb(255 255 255 / .88)" stroke-width="2"/>
+        <path d="M34 125a276 74 0 0 0 552 0v23a276 74 0 0 1-552 0z" fill="url(#orbit-fill)" stroke="var(--surface-white)" stroke-opacity=".7" stroke-width="1.2"/>
+        <path d="M34 125a276 74 0 0 0 552 0" fill="none" stroke="var(--surface-white)" stroke-opacity=".88" stroke-width="2"/>
         {weeks.map((week, i) => {
           const angle = Math.PI + (Math.PI * i) / (weeks.length - 1);
           const x = 310 + 250 * Math.cos(angle);
@@ -84,15 +84,15 @@ const weeks = [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35];
       <div class="info-card__top"><span>32 WEEK</span><span class="info-icon">✳</span></div>
       <h2>Medicines</h2>
       <p class="info-subtitle">Your care reminders</p>
-      <div class="medicine-times"><span><small>MORNING</small><b>Breakfast</b></span><span><small>AFTERNOON</small><b>Lunch</b></span><span><small>EVENING</small><b>Dinner</b></span></div>
+      <div class="medicine-times"><span><small>MORNING</small><b>Breakfast</b></span><span><small>EVENING</small><b>Dinner</b></span><span><small>BEDTIME</small><b>Supper</b></span></div>
       <p class="disclaimer">Follow only the schedule prescribed by your doctor.</p>
     </article>
     <article class="info-card fetus-card" id="fetus-progress">
       <div class="info-card__top"><span>3RD TRIMESTER</span><span class="info-icon">⌁</span></div>
       <h2>Fetus Progress</h2>
       <p class="info-subtitle">Illustrative 32-week snapshot</p>
-      <div class="metric-row"><div><small>SIZE</small><strong>~42 cm</strong></div><div><small>WEIGHT</small><strong>~1.7 kg</strong></div></div>
-      <p class="disclaimer">Typical estimates vary. Your clinician can interpret your scan results.</p>
+      <div class="metric-row"><div><small>SIZE</small><strong>27 cm</strong></div><div><small>WEIGHT</small><strong>2.6 kg</strong></div></div>
+      <p class="disclaimer">Sample values for layout only—not patient measurements.</p>
     </article>
     <article class="info-card notes-card">
       <div class="info-card__top"><span>32 WEEK</span><span class="info-icon">✎</span></div>
